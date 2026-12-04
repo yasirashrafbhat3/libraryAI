@@ -7,7 +7,7 @@ import {
   Menu, Check, Library, Compass, SlidersHorizontal,
 } from 'lucide-react';
 
-const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:8000");
+const API_BASE = (import.meta.env.VITE_API_URL || "https://libraryai-sqct.onrender.com");
 const SIMILARITY_THRESHOLD = 0.35;
 
 const QUICK_DEMO_PROMPTS = [
