@@ -6,12 +6,126 @@ const API_BASE =
     : "https://libraryai-sqct.onrender.com";
 
 const QUICK_PROMPTS = [
+  "Agentic AI & multi-agent systems",
+  "Atria Sem 3 Data Structures & ML",
   "Atomic Habits & behavior change",
-  "Build wealth & personal finance",
-  "Deep work & focus mastery",
-  "Foundations of machine learning",
-  "Classic physics & cosmology",
+  "Quantum computing & physics",
+  "Algorithms by Cormen",
 ];
+
+const ATRIA_HUB = {
+  id: "Atria Central Library (Hebbal)",
+  name: "Atria Institute of Technology — Central Library & Information Centre",
+  shortName: "Atria Central Library",
+  location: "Adjacent Bangalore Baptist Hospital, Hebbal, Bengaluru – 560024",
+  timings: "Mon–Sat: 8:00 AM – 8:00 PM (KOHA OPAC & VTU Consortium)",
+  totalHoldings: "51,662+ Campus Volumes • VTU & Autonomous Curriculum",
+  logoUrl: "https://atria.edu.in/_next/static/media/Atria-logo.257bk30d0n2ky.png",
+  badgeText: "AIT",
+  accent: "#B48A3E",
+  description:
+    "Primary campus archive featuring VTU & Atria Autonomous textbooks across AI & ML, CSE, ISE, ECE, Mechanical, Civil, MBA, MCA, and Agentic AI research.",
+};
+
+const NEARBY_HUBS = [
+  {
+    id: "J.R.D. Tata Memorial Library (IISc Bengaluru)",
+    name: "J.R.D. Tata Memorial Library",
+    org: "Indian Institute of Science (IISc)",
+    distance: "4.2 km from Atria Hebbal",
+    area: "CV Raman Road, Bengaluru",
+    logoUrl: "https://library.iisc.ac.in/sites/default/files/IISc-jrdtml-logo_blue1.png",
+    badgeText: "IISc",
+    accent: "#1D4ED8",
+    specialty: "Quantum Science, AI Research & Aerospace",
+  },
+  {
+    id: "City Central Library (Malleshwaram North Zone)",
+    name: "City Central Library (North Zone)",
+    org: "Dept. of Public Libraries, Karnataka",
+    distance: "5.1 km from Atria Hebbal",
+    area: "8th Cross, Sampige Rd, Malleshwaram",
+    logoUrl: "",
+    badgeText: "CCL",
+    accent: "#15803D",
+    specialty: "Programming, Electronics & Exam Prep",
+  },
+  {
+    id: "State Central Library (Cubbon Park)",
+    name: "State Central Library",
+    org: "Sheshadri Iyer Memorial Hall",
+    distance: "7.8 km from Atria Hebbal",
+    area: "Cubbon Park, Bengaluru",
+    logoUrl: "https://imgstaticcontent.lbb.in/lbbnew/wp-content/uploads/sites/2/2017/08/04211207/StateCentralLibrary.jpg",
+    badgeText: "SCL",
+    accent: "#B91C1C",
+    specialty: "Heritage Archive, History & Classics",
+  },
+  {
+    id: "British Council Library (Bengaluru)",
+    name: "British Council Library",
+    org: "British Council Cultural Centre",
+    distance: "8.2 km from Atria Hebbal",
+    area: "Kasturba Road, Bengaluru",
+    logoUrl: "",
+    badgeText: "BCL",
+    accent: "#4338CA",
+    specialty: "Leadership, Strategy & Personal Growth",
+  },
+];
+
+function LibraryLogo({ logoUrl, badgeText, accent, size = 48, wide = false }) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  if (logoUrl && !imgFailed) {
+    return (
+      <div
+        style={{
+          height: `${size}px`,
+          width: wide ? "148px" : `${size}px`,
+          borderRadius: "10px",
+          background: "#FFFFFF",
+          border: "1px solid #E7E0D4",
+          padding: "5px 8px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          overflow: "hidden",
+          flexShrink: 0,
+        }}
+      >
+        <img
+          src={logoUrl}
+          alt={badgeText}
+          onError={() => setImgFailed(true)}
+          style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }}
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      style={{
+        height: `${size}px`,
+        width: `${size}px`,
+        borderRadius: "10px",
+        background: accent,
+        color: "#FFFFFF",
+        fontWeight: 800,
+        fontSize: "14px",
+        letterSpacing: "0.5px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        flexShrink: 0,
+        boxShadow: "0 4px 10px rgba(0,0,0,0.12)",
+      }}
+    >
+      {badgeText}
+    </div>
+  );
+}
 
 export default function App() {
   const [books, setBooks] = useState([]);
@@ -19,6 +133,7 @@ export default function App() {
   const [loadingBooks, setLoadingBooks] = useState(true);
 
   const [query, setQuery] = useState("");
+  const [selectedBranch, setSelectedBranch] = useState("All");
   const [subject, setSubject] = useState("All");
   const [authorFilter, setAuthorFilter] = useState("");
   const [availableOnly, setAvailableOnly] = useState(false);
@@ -28,6 +143,7 @@ export default function App() {
   const [asking, setAsking] = useState(false);
   const [aiAnswer, setAiAnswer] = useState("");
   const [aiResults, setAiResults] = useState(null);
+  const [agentRoute, setAgentRoute] = useState("");
   const [selectedBook, setSelectedBook] = useState(null);
 
   const [savedIds, setSavedIds] = useState(() => {
@@ -66,6 +182,15 @@ export default function App() {
     };
   }, []);
 
+  const branchCounts = useMemo(() => {
+    const counts = { All: books.length };
+    books.forEach((b) => {
+      const br = b.libraryBranch || ATRIA_HUB.id;
+      counts[br] = (counts[br] || 0) + 1;
+    });
+    return counts;
+  }, [books]);
+
   const booksById = useMemo(() => {
     const map = {};
     books.forEach((b) => {
@@ -75,22 +200,31 @@ export default function App() {
   }, [books]);
 
   const subjects = useMemo(() => {
-    const unique = Array.from(new Set(books.map((b) => b.subject).filter(Boolean)));
+    const scoped =
+      selectedBranch === "All"
+        ? books
+        : books.filter((b) => b.libraryBranch === selectedBranch);
+    const unique = Array.from(new Set(scoped.map((b) => b.subject).filter(Boolean)));
     return ["All", ...unique];
-  }, [books]);
+  }, [books, selectedBranch]);
 
   const filteredCatalogue = useMemo(() => {
     if (aiResults) {
       return aiResults.map((r) => ({ ...r.book, similarity: r.similarity }));
     }
     const list = books
+      .filter((b) => (selectedBranch === "All" ? true : b.libraryBranch === selectedBranch))
       .filter((b) => (subject === "All" ? true : b.subject === subject))
-      .filter((b) => (!authorFilter.trim() ? true : b.author.toLowerCase().includes(authorFilter.trim().toLowerCase())))
+      .filter((b) =>
+        !authorFilter.trim()
+          ? true
+          : b.author.toLowerCase().includes(authorFilter.trim().toLowerCase())
+      )
       .filter((b) => (availableOnly ? b.available : true))
       .filter((b) =>
         !query.trim()
           ? true
-          : `${b.title} ${b.author} ${b.subject} ${b.synopsis || ""}`
+          : `${b.title} ${b.author} ${b.subject} ${b.libraryBranch || ""} ${b.synopsis || ""}`
               .toLowerCase()
               .includes(query.toLowerCase())
       );
@@ -98,7 +232,7 @@ export default function App() {
     if (sortBy === "title") return [...list].sort((a, b) => a.title.localeCompare(b.title));
     if (sortBy === "year_desc") return [...list].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
     return list;
-  }, [books, aiResults, subject, authorFilter, availableOnly, query, sortBy]);
+  }, [books, aiResults, selectedBranch, subject, authorFilter, availableOnly, query, sortBy]);
 
   const displayedBooks = useMemo(() => {
     if (aiResults) return filteredCatalogue;
@@ -115,6 +249,14 @@ export default function App() {
   function toggleSave(e, bookId) {
     e.stopPropagation();
     setSavedIds((prev) => (prev.includes(bookId) ? prev.filter((id) => id !== bookId) : [...prev, bookId]));
+  }
+
+  function selectBranch(branchId) {
+    setSelectedBranch((prev) => (prev === branchId ? "All" : branchId));
+    setSubject("All");
+    setAiResults(null);
+    setAiAnswer("");
+    setVisibleLimit(48);
   }
 
   async function runSearch(searchQuery) {
@@ -134,6 +276,7 @@ export default function App() {
           query: clean,
           subject,
           author: authorFilter,
+          library_branch: selectedBranch,
           available_only: availableOnly,
           top_k: 8,
         }),
@@ -141,6 +284,7 @@ export default function App() {
       const data = await res.json();
       setAiAnswer(data.markdown || "");
       setAiResults(data.results || []);
+      setAgentRoute(data.agentRoute || "");
       setConnected(true);
     } catch {
       setAiAnswer("Could not reach the library server. Please wait ~30 seconds if Render is waking up, then try again.");
@@ -157,8 +301,11 @@ export default function App() {
   function clearSearch() {
     setQuery("");
     setAuthorFilter("");
+    setSelectedBranch("All");
+    setSubject("All");
     setAiResults(null);
     setAiAnswer("");
+    setAgentRoute("");
     setVisibleLimit(48);
   }
 
@@ -207,13 +354,15 @@ export default function App() {
           position: "sticky",
           top: 0,
           zIndex: 30,
-          background: "rgba(24, 21, 18, 0.96)",
+          background: "rgba(24, 21, 18, 0.97)",
           backdropFilter: "blur(10px)",
           color: "#FAF7F2",
-          padding: "14px 32px",
+          padding: "12px 28px",
           display: "flex",
+          flexWrap: "wrap",
           justifyContent: "space-between",
           alignItems: "center",
+          gap: "12px",
           borderBottom: "2px solid #C8A252",
         }}
       >
@@ -221,42 +370,28 @@ export default function App() {
           onClick={clearSearch}
           style={{ display: "flex", alignItems: "center", gap: "14px", cursor: "pointer" }}
         >
-          <div
-            style={{
-              width: "40px",
-              height: "40px",
-              borderRadius: "10px",
-              background: "linear-gradient(135deg, #C8A252, #8E6923)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "20px",
-              boxShadow: "0 4px 12px rgba(200,162,82,0.3)",
-            }}
-          >
-            🏛️
-          </div>
+          <LibraryLogo logoUrl={ATRIA_HUB.logoUrl} badgeText="AIT" accent="#C8A252" size={42} wide />
           <div>
             <h1
               style={{
                 margin: 0,
-                fontSize: "21px",
+                fontSize: "20px",
                 fontFamily: "'Playfair Display', Georgia, serif",
                 letterSpacing: "0.3px",
                 fontWeight: 700,
               }}
             >
-              Atria Grand LibraryAI
+              Atria Grand LibraryAI Network
             </h1>
             <p style={{ margin: 0, fontSize: "12px", color: "#D6C7B2" }}>
               {books.length > 0
-                ? `${books.length.toLocaleString()} Indexed Volumes • Semantic RAG Archive`
-                : "Curated Academic & Modern Archive"}
+                ? `${books.length.toLocaleString()} Indexed Volumes • Atria Hebbal + 4 Bengaluru Libraries`
+                : "Atria Institute of Technology & Partner Libraries"}
             </p>
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
           <button
             type="button"
             onClick={() => setShowSavedDrawer(true)}
@@ -320,11 +455,11 @@ export default function App() {
         style={{
           background: "linear-gradient(180deg, #EFEAE0 0%, #F8F5EF 100%)",
           borderBottom: "1px solid #E7E0D4",
-          padding: "46px 20px 32px",
+          padding: "36px 20px 28px",
           textAlign: "center",
         }}
       >
-        <div style={{ maxWidth: "960px", margin: "0 auto" }}>
+        <div style={{ maxWidth: "1020px", margin: "0 auto" }}>
           <div
             style={{
               display: "inline-block",
@@ -337,26 +472,26 @@ export default function App() {
               border: "1px solid #E8CFA0",
               padding: "4px 12px",
               borderRadius: "999px",
-              marginBottom: "14px",
+              marginBottom: "12px",
             }}
           >
-            FAISS Vector Retrieval • Zero-Hallucination Citations
+            M1 Tool-Using Agent • M4 Specialist Roles • FAISS Semantic Search
           </div>
 
           <h2
             style={{
               fontFamily: "'Playfair Display', Georgia, serif",
-              fontSize: "40px",
-              margin: "0 0 12px",
+              fontSize: "38px",
+              margin: "0 0 10px",
               fontWeight: 700,
               color: "#181512",
               lineHeight: 1.15,
             }}
           >
-            Ask the Library Catalogue
+            Discover Books Across Atria & Bengaluru Libraries
           </h2>
-          <p style={{ margin: "0 auto 26px", maxWidth: "640px", color: "#57534E", fontSize: "16px", lineHeight: 1.5 }}>
-            Explore {books.length ? books.length.toLocaleString() : "2,301"} real volumes across science, technology, personal finance, and self-development with citation-backed AI guidance.
+          <p style={{ margin: "0 auto 22px", maxWidth: "680px", color: "#57534E", fontSize: "15px", lineHeight: 1.5 }}>
+            Search across <strong>{books.length ? books.length.toLocaleString() : "3,900+"}</strong> indexed volumes spanning Atria Institute of Technology (Hebbal), IISc JRD Tata Library, Cubbon Park State Library, Malleshwaram, and British Council Bengaluru.
           </p>
 
           <form
@@ -364,7 +499,7 @@ export default function App() {
             style={{
               display: "flex",
               gap: "10px",
-              maxWidth: "780px",
+              maxWidth: "800px",
               margin: "0 auto",
               background: "#FFFFFF",
               padding: "8px",
@@ -377,7 +512,7 @@ export default function App() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Ask anything... e.g., 'I want to learn SQL', 'Atomic Habits', or 'Deep Work'"
+              placeholder="Ask anything... e.g., 'Agentic AI', 'Atria Sem 3 ML', or lookup ID 'BK-1001'"
               style={{
                 flex: 1,
                 padding: "12px 16px",
@@ -388,7 +523,7 @@ export default function App() {
                 color: "#1C1917",
               }}
             />
-            {aiResults && (
+            {(aiResults || selectedBranch !== "All" || authorFilter) && (
               <button
                 type="button"
                 onClick={clearSearch}
@@ -403,7 +538,7 @@ export default function App() {
                   cursor: "pointer",
                 }}
               >
-                Reset
+                Reset All
               </button>
             )}
             <button
@@ -421,7 +556,7 @@ export default function App() {
                 boxShadow: "0 4px 12px rgba(24,21,18,0.2)",
               }}
             >
-              {asking ? "Searching..." : "Ask Librarian ✨"}
+              {asking ? "Agent Searching..." : "Ask Librarian ✨"}
             </button>
           </form>
 
@@ -446,7 +581,7 @@ export default function App() {
                   runSearch(sample);
                 }}
                 style={{
-                  background: "rgba(255,255,255,0.75)",
+                  background: "rgba(255,255,255,0.8)",
                   border: "1px solid #DFD7C8",
                   borderRadius: "999px",
                   padding: "4px 12px",
@@ -459,58 +594,222 @@ export default function App() {
               </button>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Subject Pills */}
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              gap: "8px",
-              marginTop: "24px",
-            }}
-          >
-            {subjects.map((sub) => {
-              const active = subject === sub;
-              return (
-                <button
-                  key={sub}
-                  className="pill-btn"
-                  onClick={() => {
-                    setSubject(sub);
-                    setAiResults(null);
-                    setAiAnswer("");
-                    setVisibleLimit(48);
-                  }}
+      {/* Dedicated Atria Library + Nearby Bengaluru Libraries Hub */}
+      <section style={{ maxWidth: "1240px", margin: "28px auto 8px", padding: "0 20px" }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            alignItems: "baseline",
+            gap: "10px",
+            marginBottom: "14px",
+          }}
+        >
+          <div>
+            <span style={{ fontSize: "11px", fontWeight: 700, color: "#9A6B16", textTransform: "uppercase", letterSpacing: "1px" }}>
+              Institutional & City-Wide Network
+            </span>
+            <h3 style={{ margin: "2px 0 0", fontFamily: "'Playfair Display', Georgia, serif", fontSize: "24px", color: "#181512" }}>
+              Atria Central Library & Nearby Bengaluru Libraries
+            </h3>
+          </div>
+          <span style={{ fontSize: "13px", color: "#57534E" }}>
+            Click any library card to filter its real available holdings
+          </span>
+        </div>
+
+        {/* Flagship Atria Institute of Technology Library Card */}
+        <div
+          onClick={() => selectBranch(ATRIA_HUB.id)}
+          style={{
+            background: selectedBranch === ATRIA_HUB.id ? "#FDF6E7" : "#FFFFFF",
+            border: selectedBranch === ATRIA_HUB.id ? "2px solid #B48A3E" : "1px solid #E2D9C8",
+            borderRadius: "16px",
+            padding: "20px 24px",
+            marginBottom: "16px",
+            cursor: "pointer",
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "18px",
+            boxShadow: "0 8px 24px rgba(28, 25, 23, 0.05)",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "18px", flex: 1, minWidth: "280px" }}>
+            <LibraryLogo logoUrl={ATRIA_HUB.logoUrl} badgeText="AIT" accent="#B48A3E" size={62} wide />
+            <div>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px", marginBottom: "4px" }}>
+                <span
                   style={{
-                    padding: "7px 15px",
+                    fontSize: "11px",
+                    fontWeight: 700,
+                    background: "#181512",
+                    color: "#F6D58E",
+                    padding: "2px 9px",
                     borderRadius: "999px",
-                    border: active ? "1px solid #181512" : "1px solid #D6CEC2",
-                    background: active ? "#181512" : "#FFFFFF",
-                    color: active ? "#FAF7F2" : "#44403C",
-                    fontSize: "13px",
-                    fontWeight: active ? 600 : 500,
-                    cursor: "pointer",
                   }}
                 >
-                  {sub}
-                </button>
-              );
-            })}
+                  HOME CAMPUS ARCHIVE
+                </span>
+                <span style={{ fontSize: "12px", color: "#78716C", fontWeight: 600 }}>
+                  📍 {ATRIA_HUB.location}
+                </span>
+              </div>
+              <h4 style={{ margin: "2px 0 5px", fontFamily: "'Playfair Display', Georgia, serif", fontSize: "20px", color: "#181512" }}>
+                {ATRIA_HUB.name}
+              </h4>
+              <p style={{ margin: 0, fontSize: "13px", color: "#57534E", lineHeight: 1.5 }}>
+                {ATRIA_HUB.description}
+              </p>
+              <div style={{ marginTop: "6px", fontSize: "12px", color: "#78716C" }}>
+                🕒 {ATRIA_HUB.timings} • 📚 {ATRIA_HUB.totalHoldings}
+              </div>
+            </div>
           </div>
+
+          <div style={{ textAlign: "right", minWidth: "165px" }}>
+            <div style={{ fontSize: "22px", fontWeight: 800, color: "#181512" }}>
+              {(branchCounts[ATRIA_HUB.id] || 0).toLocaleString()}
+            </div>
+            <div style={{ fontSize: "12px", color: "#78716C", marginBottom: "8px" }}>Indexed Digital Records</div>
+            <span
+              style={{
+                display: "inline-block",
+                padding: "7px 14px",
+                borderRadius: "999px",
+                fontSize: "12px",
+                fontWeight: 700,
+                background: selectedBranch === ATRIA_HUB.id ? "#B48A3E" : "#181512",
+                color: "#FFFFFF",
+              }}
+            >
+              {selectedBranch === ATRIA_HUB.id ? "✓ Viewing Atria Shelf" : "Filter Atria Books →"}
+            </span>
+          </div>
+        </div>
+
+        {/* 4 Nearby Bengaluru Libraries Grid */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(265px, 1fr))",
+            gap: "14px",
+          }}
+        >
+          {NEARBY_HUBS.map((hub) => {
+            const active = selectedBranch === hub.id;
+            const count = branchCounts[hub.id] || 0;
+            return (
+              <div
+                key={hub.id}
+                onClick={() => selectBranch(hub.id)}
+                className="book-card"
+                style={{
+                  background: active ? "#FDF6E7" : "#FFFFFF",
+                  border: active ? `2px solid ${hub.accent}` : "1px solid #E7E0D4",
+                  borderRadius: "14px",
+                  padding: "16px",
+                  cursor: "pointer",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  gap: "12px",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "flex-start", gap: "12px" }}>
+                  <LibraryLogo logoUrl={hub.logoUrl} badgeText={hub.badgeText} accent={hub.accent} size={46} />
+                  <div>
+                    <div style={{ fontSize: "11px", fontWeight: 700, color: hub.accent }}>
+                      📍 {hub.distance}
+                    </div>
+                    <h4 style={{ margin: "2px 0", fontSize: "15px", fontWeight: 700, color: "#181512" }}>
+                      {hub.name}
+                    </h4>
+                    <div style={{ fontSize: "12px", color: "#57534E" }}>{hub.org}</div>
+                  </div>
+                </div>
+
+                <div style={{ fontSize: "12px", color: "#78716C", lineHeight: 1.4 }}>
+                  <strong>Focus:</strong> {hub.specialty}
+                  <br />
+                  <span>{hub.area}</span>
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    paddingTop: "8px",
+                    borderTop: "1px solid #F3EFE6",
+                    fontSize: "12px",
+                  }}
+                >
+                  <span style={{ fontWeight: 700, color: "#181512" }}>{count.toLocaleString()} volumes</span>
+                  <span style={{ fontWeight: 700, color: active ? hub.accent : "#57534E" }}>
+                    {active ? "✓ Selected" : "Browse Shelf →"}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Subject Pills */}
+      <section style={{ maxWidth: "1240px", margin: "20px auto 0", padding: "0 20px" }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "8px",
+          }}
+        >
+          {subjects.map((sub) => {
+            const active = subject === sub;
+            return (
+              <button
+                key={sub}
+                className="pill-btn"
+                onClick={() => {
+                  setSubject(sub);
+                  setAiResults(null);
+                  setAiAnswer("");
+                  setVisibleLimit(48);
+                }}
+                style={{
+                  padding: "6px 14px",
+                  borderRadius: "999px",
+                  border: active ? "1px solid #181512" : "1px solid #D6CEC2",
+                  background: active ? "#181512" : "#FFFFFF",
+                  color: active ? "#FAF7F2" : "#44403C",
+                  fontSize: "12px",
+                  fontWeight: active ? 600 : 500,
+                  cursor: "pointer",
+                }}
+              >
+                {sub}
+              </button>
+            );
+          })}
         </div>
       </section>
 
       {/* AI Librarian Answer Box */}
       {aiAnswer && (
-        <section style={{ maxWidth: "1000px", margin: "28px auto 8px", padding: "0 20px" }}>
+        <section style={{ maxWidth: "1240px", margin: "22px auto 4px", padding: "0 20px" }}>
           <div
             style={{
               background: "#FFFFFF",
               border: "1px solid #E5DEC9",
               borderLeft: "5px solid #C8A252",
               borderRadius: "14px",
-              padding: "24px 28px",
+              padding: "22px 26px",
               boxShadow: "0 12px 32px rgba(28, 25, 23, 0.06)",
               lineHeight: 1.7,
             }}
@@ -530,7 +829,7 @@ export default function App() {
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <span style={{ fontSize: "16px" }}>📜</span>
                 <span style={{ fontSize: "12px", fontWeight: 700, color: "#9A6B16", textTransform: "uppercase", letterSpacing: "0.8px" }}>
-                  Grounded Librarian Recommendation
+                  Grounded Librarian Recommendation {agentRoute ? `• ${agentRoute}` : ""}
                 </span>
               </div>
 
@@ -556,15 +855,12 @@ export default function App() {
             <div style={{ whiteSpace: "pre-wrap", fontSize: "15px", color: "#292524" }}>
               {renderInteractiveAnswer(aiAnswer)}
             </div>
-            <div style={{ marginTop: "12px", fontSize: "12px", color: "#78716C" }}>
-              Tip: Click any highlighted <strong>[BK-XXXX]</strong> tag above to inspect its excerpt and open the volume.
-            </div>
           </div>
         </section>
       )}
 
       {/* Book Grid */}
-      <main style={{ maxWidth: "1240px", margin: "0 auto", padding: "24px 20px 72px" }}>
+      <main style={{ maxWidth: "1240px", margin: "0 auto", padding: "20px 20px 72px" }}>
         {/* Filter & Sort Toolbar */}
         <div
           style={{
@@ -573,7 +869,7 @@ export default function App() {
             justifyContent: "space-between",
             alignItems: "center",
             gap: "12px",
-            marginBottom: "22px",
+            marginBottom: "20px",
             padding: "12px 16px",
             background: "#FFFFFF",
             border: "1px solid #E7E0D4",
@@ -585,16 +881,17 @@ export default function App() {
           <div>
             {aiResults ? (
               <span>
-                Showing <strong>{displayedBooks.length}</strong> semantically ranked volumes for “<strong>{query}</strong>”
+                Showing <strong>{displayedBooks.length}</strong> agent-ranked volumes for “<strong>{query}</strong>”
               </span>
             ) : (
               <span>
-                Showing <strong>{displayedBooks.length}</strong> of <strong>{filteredCatalogue.length.toLocaleString()}</strong> volumes in <strong>{subject}</strong>
+                Showing <strong>{displayedBooks.length}</strong> of <strong>{filteredCatalogue.length.toLocaleString()}</strong> volumes in{" "}
+                <strong>{selectedBranch === "All" ? "All Bengaluru Libraries" : selectedBranch}</strong> ({subject})
               </span>
             )}
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px" }}>
             <input
               type="text"
               value={authorFilter}
@@ -613,6 +910,7 @@ export default function App() {
                 width: "170px",
               }}
             />
+
             <label style={{ display: "inline-flex", alignItems: "center", gap: "6px", cursor: "pointer", fontWeight: 500 }}>
               <input
                 type="checkbox"
@@ -684,13 +982,12 @@ export default function App() {
                     }}
                   >
                     <div>
-                      {/* Cover Frame with Bookmark & Match Pill */}
                       <div
                         style={{
-                          height: "215px",
+                          height: "205px",
                           background: "linear-gradient(145deg, #EFEAE0, #E3DCD0)",
                           borderRadius: "10px",
-                          marginBottom: "14px",
+                          marginBottom: "12px",
                           overflow: "hidden",
                           display: "flex",
                           alignItems: "center",
@@ -762,10 +1059,24 @@ export default function App() {
                       <div
                         style={{
                           fontSize: "11px",
+                          color: "#57534E",
+                          fontWeight: 600,
+                          marginBottom: "4px",
+                          whiteSpace: "nowrap",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
+                        🏛️ {book.libraryBranch || ATRIA_HUB.id}
+                      </div>
+
+                      <div
+                        style={{
+                          fontSize: "11px",
                           color: "#9A6B16",
                           fontWeight: 700,
                           textTransform: "uppercase",
-                          letterSpacing: "0.5px",
+                          letterSpacing: "0.4px",
                           marginBottom: "5px",
                         }}
                       >
@@ -776,7 +1087,7 @@ export default function App() {
                         style={{
                           margin: "0 0 6px",
                           fontFamily: "'Playfair Display', Georgia, serif",
-                          fontSize: "18px",
+                          fontSize: "17px",
                           lineHeight: 1.3,
                           color: "#181512",
                           display: "-webkit-box",
@@ -922,8 +1233,11 @@ export default function App() {
                 >
                   {selectedBook.title}
                 </h2>
-                <p style={{ margin: "0 0 12px", color: "#57534E", fontSize: "15px" }}>
+                <p style={{ margin: "0 0 6px", color: "#57534E", fontSize: "15px" }}>
                   Author: <strong>{selectedBook.author}</strong>
+                </p>
+                <p style={{ margin: "0 0 12px", color: "#181512", fontSize: "13px", fontWeight: 600 }}>
+                  🏛️ Location: {selectedBook.libraryBranch || ATRIA_HUB.id}
                 </p>
 
                 <button
@@ -990,7 +1304,7 @@ export default function App() {
               }}
             >
               <span style={{ fontSize: "13px", color: selectedBook.available ? "#15803D" : "#B45309", fontWeight: 600 }}>
-                Status: {selectedBook.available ? "● Available in Archive" : "● Checked Out (Digital Preview Open)"}
+                Status: {selectedBook.available ? "● Available in Library" : "● Checked Out (Digital Preview Open)"}
               </span>
 
               {selectedBook.readUrl && (
@@ -1080,7 +1394,7 @@ export default function App() {
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: "11px", color: "#9A6B16", fontWeight: 700 }}>{b.subject}</div>
+                      <div style={{ fontSize: "11px", color: "#9A6B16", fontWeight: 700 }}>{b.libraryBranch || b.subject}</div>
                       <div style={{ fontWeight: 700, fontSize: "14px", margin: "2px 0" }}>{b.title}</div>
                       <div style={{ fontSize: "12px", color: "#57534E" }}>{b.author}</div>
                     </div>

@@ -11,15 +11,22 @@ class LibraryTools:
         self.meta_by_id = meta_by_id
         self.rag = rag_engine
 
+    def _attach_branch(self, record: Dict[str, Any]) -> Dict[str, Any]:
+        bid = str(record.get("book_id", ""))
+        extra = self.meta_by_id.get(bid, {})
+        record["library_branch"] = extra.get("library_branch") or record.get("library_branch") or "Atria Central Library (Hebbal)"
+        return record
+
     def structured_lookup_tool(
         self,
         book_id: Optional[str] = None,
         author: Optional[str] = None,
         subject: Optional[str] = None,
+        library_branch: Optional[str] = None,
         available_only: bool = False,
         limit: int = 8,
     ) -> List[Dict[str, Any]]:
-        """Exact metadata lookup on the CSV catalogue by Book ID, Author, Subject, and Availability."""
+        """Exact metadata lookup on the CSV catalogue by Book ID, Author, Subject, Library Branch, and Availability."""
         subset = self.df.copy()
 
         if book_id:
@@ -37,11 +44,15 @@ class LibraryTools:
             subset = subset[subset["availability"].astype(str).str.strip().str.lower() == "available"]
 
         results = []
-        for _, row in subset.head(limit).iterrows():
-            record = row.to_dict()
+        for _, row in subset.iterrows():
+            record = self._attach_branch(row.to_dict())
+            if library_branch and library_branch != "All" and record["library_branch"] != library_branch:
+                continue
             record["similarity_score"] = 1.0
             record["retrieval_tool"] = "structured_lookup_tool"
             results.append(record)
+            if len(results) >= limit:
+                break
         return results
 
     def semantic_retrieval_tool(
@@ -50,12 +61,17 @@ class LibraryTools:
         top_k: int = 8,
         subject: Optional[str] = "All",
         author: Optional[str] = None,
+        library_branch: Optional[str] = "All",
         available_only: bool = False,
     ) -> Dict[str, Any]:
         """Dense FAISS semantic retrieval over chunked book representations."""
-        fetch_k = top_k * 3 if (author or available_only) else top_k
+        needs_post_filter = bool(author or available_only or (library_branch and library_branch != "All"))
+        fetch_k = top_k * 5 if needs_post_filter else top_k
         out = self.rag.ask(query, top_k=fetch_k, subject=subject)
-        sources = out.get("sources", [])
+        sources = [self._attach_branch(s) for s in out.get("sources", [])]
+
+        if library_branch and library_branch != "All":
+            sources = [s for s in sources if s.get("library_branch") == library_branch]
 
         if author and author.strip():
             q_author = author.strip().lower()
@@ -84,18 +100,19 @@ class CatalogRetrieverSpecialist:
         query: str,
         subject: Optional[str] = "All",
         author: Optional[str] = None,
+        library_branch: Optional[str] = "All",
         available_only: bool = False,
         top_k: int = 8,
     ) -> Dict[str, Any]:
         id_match = re.search(r"\b(BK-\d+)\b", query.strip(), re.IGNORECASE)
 
-        # Route 1: Direct Book ID lookup via Structured Tool
         if id_match:
             bid = id_match.group(1).upper()
             records = self.tools.structured_lookup_tool(
                 book_id=bid,
                 author=author,
                 subject=subject,
+                library_branch=library_branch,
                 available_only=available_only,
                 limit=top_k,
             )
@@ -105,11 +122,11 @@ class CatalogRetrieverSpecialist:
                 "raw_answer": "",
             }
 
-        # Route 2: Pure Author/Subject filter browse with no free-text topic
-        if not query.strip() and (author or (subject and subject != "All")):
+        if not query.strip() and (author or (subject and subject != "All") or (library_branch and library_branch != "All")):
             records = self.tools.structured_lookup_tool(
                 author=author,
                 subject=subject,
+                library_branch=library_branch,
                 available_only=available_only,
                 limit=top_k,
             )
@@ -119,12 +136,12 @@ class CatalogRetrieverSpecialist:
                 "raw_answer": "",
             }
 
-        # Route 3: Hybrid Semantic FAISS Retrieval + Metadata Post-Filtering
         sem_out = self.tools.semantic_retrieval_tool(
             query=query,
             top_k=top_k,
             subject=subject,
             author=author,
+            library_branch=library_branch,
             available_only=available_only,
         )
         return {
@@ -145,13 +162,13 @@ class LibrarianAdvisorSpecialist:
         if not sources:
             return (
                 f"No matching volumes were found in the verified CSV catalogue for \"{query}\" "
-                f"under the active filters. Try clearing the Author/Subject filter or broadening your search terms."
+                f"under the active library/subject filters. Try switching to 'All Libraries' or broadening your search."
             )
 
         lines = []
         if base_answer and "structured_lookup" not in route:
             lines.append(base_answer)
-            lines.append("\n**Verified Catalogue Matches & Why They Fit:**")
+            lines.append("\n**Verified Catalogue Matches & Library Availability:**")
         else:
             lines.append(f"**Verified Catalogue Results (`{route}`):**")
 
@@ -159,12 +176,12 @@ class LibrarianAdvisorSpecialist:
             bid = s.get("book_id", "BK-0000")
             title = s.get("title", "Untitled")
             author = s.get("author", "Unknown Author")
-            subj = s.get("subject", "General")
+            branch = s.get("library_branch", "Atria Central Library (Hebbal)")
             avail = s.get("availability", "Available")
             desc = str(s.get("description", "")).strip()
-            snippet = desc[:150] + ("..." if len(desc) > 150 else "")
+            snippet = desc[:140] + ("..." if len(desc) > 140 else "")
             lines.append(
-                f"• [{bid}] **{title}** by {author} ({subj}) — **Status: {avail}**. "
+                f"• [{bid}] **{title}** by {author} — 📍 *{branch}* (**{avail}**). "
                 f"*Why it matches:* {snippet}"
             )
 
@@ -184,6 +201,7 @@ class LibraryAgentOrchestrator:
         query: str,
         subject: Optional[str] = "All",
         author: Optional[str] = None,
+        library_branch: Optional[str] = "All",
         available_only: bool = False,
         top_k: int = 8,
     ) -> Dict[str, Any]:
@@ -191,6 +209,7 @@ class LibraryAgentOrchestrator:
             query=query,
             subject=subject,
             author=author,
+            library_branch=library_branch,
             available_only=available_only,
             top_k=top_k,
         )

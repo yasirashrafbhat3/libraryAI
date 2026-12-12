@@ -34,6 +34,7 @@ class AskRequest(BaseModel):
     query: str
     subject: Optional[str] = "All"
     author: Optional[str] = ""
+    library_branch: Optional[str] = "All"
     available_only: bool = False
     top_k: int = 8
 
@@ -48,6 +49,7 @@ def format_book(row_dict: dict) -> dict:
         "title": str(row_dict.get("title", "")),
         "author": str(row_dict.get("author", "")),
         "subject": str(row_dict.get("subject", "General")),
+        "libraryBranch": str(extra.get("library_branch") or row_dict.get("library_branch") or "Atria Central Library (Hebbal)"),
         "year": int(yr) if yr.isdigit() else 2020,
         "available": avail_str == "available",
         "coverUrl": str(extra.get("cover_url", "")),
@@ -58,8 +60,10 @@ def format_book(row_dict: dict) -> dict:
 
 
 @app.get("/api/books")
-def get_books(author: Optional[str] = None, subject: Optional[str] = None):
+def get_books(author: Optional[str] = None, subject: Optional[str] = None, library_branch: Optional[str] = None):
     records = [format_book(row.to_dict()) for _, row in df.iterrows()]
+    if library_branch and library_branch != "All":
+        records = [r for r in records if r["libraryBranch"] == library_branch]
     if subject and subject != "All":
         records = [r for r in records if r["subject"] == subject]
     if author and author.strip():
@@ -74,6 +78,7 @@ def ask_rag(req: AskRequest):
         query=req.query,
         subject=req.subject,
         author=req.author,
+        library_branch=req.library_branch,
         available_only=req.available_only,
         top_k=req.top_k,
     )
