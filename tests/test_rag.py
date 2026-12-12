@@ -33,6 +33,6 @@ def test_vector_store_build_and_search(tmp_path):
 
     q_vec = np.array([[0.1, 1.0, 0.1]], dtype="float32")
     q_vec = q_vec / np.linalg.norm(q_vec)
-    hits = store.search(q_vec, top_k=3, subject="Computer Vision", min_score=0.2)
+    hits = store.search(q_vec, top_k=3, subject="Artificial Intelligence", min_score=0.2)
     assert len(hits) >= 1
-    assert all(h["subject"] == "Computer Vision" for h in hits)
+    assert all(h["subject"] == "Artificial Intelligence" for h in hits)

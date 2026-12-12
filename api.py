@@ -8,8 +8,9 @@ from src.document_processor import prepare_book_documents
 from src.embeddings import GeminiEmbedder
 from src.vector_store import BookVectorStore
 from src.rag_engine import LibraryRAGEngine
+from src.agent_workflow import LibraryAgentOrchestrator
 
-app = FastAPI(title="LibraryAI Python RAG API")
+app = FastAPI(title="LibraryAI Python Agentic RAG API")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -26,13 +27,15 @@ embedder = GeminiEmbedder()
 store = BookVectorStore()
 store.build_or_load(docs, embedder)
 rag = LibraryRAGEngine(vector_store=store, embedder=embedder)
+orchestrator = LibraryAgentOrchestrator(df=df, meta_by_id=meta_by_id, rag_engine=rag)
 
 
 class AskRequest(BaseModel):
     query: str
     subject: Optional[str] = "All"
+    author: Optional[str] = ""
     available_only: bool = False
-    top_k: int = 6
+    top_k: int = 8
 
 
 def format_book(row_dict: dict) -> dict:
@@ -55,30 +58,40 @@ def format_book(row_dict: dict) -> dict:
 
 
 @app.get("/api/books")
-def get_books():
+def get_books(author: Optional[str] = None, subject: Optional[str] = None):
     records = [format_book(row.to_dict()) for _, row in df.iterrows()]
+    if subject and subject != "All":
+        records = [r for r in records if r["subject"] == subject]
+    if author and author.strip():
+        q = author.strip().lower()
+        records = [r for r in records if q in r["author"].lower()]
     return {"books": records, "total": len(records)}
 
 
 @app.post("/api/ask")
 def ask_rag(req: AskRequest):
-    out = rag.ask(req.query, top_k=req.top_k, subject=req.subject)
-    sources = out.get("sources", [])
-    if req.available_only:
-        sources = [s for s in sources if str(s.get("availability", "")).lower() == "available"]
-
-    formatted = []
-    for s in sources:
-        formatted.append({
+    agent_out = orchestrator.run(
+        query=req.query,
+        subject=req.subject,
+        author=req.author,
+        available_only=req.available_only,
+        top_k=req.top_k,
+    )
+    sources = agent_out.get("sources", [])
+    formatted = [
+        {
             "similarity": float(s.get("similarity_score", 0.0)),
             "book": format_book(s),
-        })
+        }
+        for s in sources
+    ]
 
     max_sim = formatted[0]["similarity"] if formatted else 0.0
     return {
         "guardrailTriggered": len(formatted) == 0,
+        "agentRoute": agent_out.get("route", "semantic_retrieval_tool"),
         "maxSimilarity": max_sim,
         "results": formatted,
-        "markdown": out.get("answer", ""),
-        "provider": "FAISS + Gemini RAG",
+        "markdown": agent_out.get("markdown", ""),
+        "provider": "Agentic M1/M4 + FAISS + Gemini RAG",
     }

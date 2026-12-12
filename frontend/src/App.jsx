@@ -20,6 +20,7 @@ export default function App() {
 
   const [query, setQuery] = useState("");
   const [subject, setSubject] = useState("All");
+  const [authorFilter, setAuthorFilter] = useState("");
   const [availableOnly, setAvailableOnly] = useState(false);
   const [sortBy, setSortBy] = useState("featured");
   const [visibleLimit, setVisibleLimit] = useState(48);
@@ -84,6 +85,7 @@ export default function App() {
     }
     const list = books
       .filter((b) => (subject === "All" ? true : b.subject === subject))
+      .filter((b) => (!authorFilter.trim() ? true : b.author.toLowerCase().includes(authorFilter.trim().toLowerCase())))
       .filter((b) => (availableOnly ? b.available : true))
       .filter((b) =>
         !query.trim()
@@ -96,7 +98,7 @@ export default function App() {
     if (sortBy === "title") return [...list].sort((a, b) => a.title.localeCompare(b.title));
     if (sortBy === "year_desc") return [...list].sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
     return list;
-  }, [books, aiResults, subject, availableOnly, query, sortBy]);
+  }, [books, aiResults, subject, authorFilter, availableOnly, query, sortBy]);
 
   const displayedBooks = useMemo(() => {
     if (aiResults) return filteredCatalogue;
@@ -131,6 +133,7 @@ export default function App() {
         body: JSON.stringify({
           query: clean,
           subject,
+          author: authorFilter,
           available_only: availableOnly,
           top_k: 8,
         }),
@@ -153,6 +156,7 @@ export default function App() {
 
   function clearSearch() {
     setQuery("");
+    setAuthorFilter("");
     setAiResults(null);
     setAiAnswer("");
     setVisibleLimit(48);
@@ -591,6 +595,24 @@ export default function App() {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <input
+              type="text"
+              value={authorFilter}
+              onChange={(e) => {
+                setAuthorFilter(e.target.value);
+                setAiResults(null);
+              }}
+              placeholder="Filter by author..."
+              style={{
+                padding: "6px 12px",
+                borderRadius: "8px",
+                border: "1px solid #D6CEC2",
+                background: "#FAF7F2",
+                color: "#1C1917",
+                fontSize: "13px",
+                width: "170px",
+              }}
+            />
             <label style={{ display: "inline-flex", alignItems: "center", gap: "6px", cursor: "pointer", fontWeight: 500 }}>
               <input
                 type="checkbox"
