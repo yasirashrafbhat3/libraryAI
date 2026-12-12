@@ -48,15 +48,15 @@ class BookVectorStore:
     def search(
         self,
         query_vector: np.ndarray,
-        top_k: int = 5,
+        top_k: int = 6,
         subject: Optional[str] = None,
         author: Optional[str] = None,
-        min_score: float = 0.35,
+        min_score: float = 0.08,
     ) -> List[Dict[str, Any]]:
         if self.index is None or not self.documents:
             return []
 
-        search_k = min(len(self.documents), max(top_k * 5, 25))
+        search_k = min(len(self.documents), max(top_k * 8, 50))
         scores, indices = self.index.search(query_vector, search_k)
 
         seen_books = set()

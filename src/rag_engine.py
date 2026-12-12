@@ -19,34 +19,42 @@ class LibraryRAGEngine:
     def ask(
         self,
         question: str,
-        top_k: int = 4,
+        top_k: int = 6,
         subject: Optional[str] = None,
         author: Optional[str] = None,
     ) -> Dict[str, Any]:
         query_vec = self.embedder.embed_query(question)
         retrieved = self.vector_store.search(
-            query_vec, top_k=top_k, subject=subject, author=author
+            query_vec, top_k=top_k, subject=subject, author=author, min_score=0.08
         )
 
         if not retrieved:
+            retrieved = self.vector_store.search(
+                query_vec, top_k=top_k, subject=subject, author=author, min_score=0.0
+            )
+
+        if not retrieved:
             return {
-                "answer": "I could not find any matching books in the library catalogue for your query.",
+                "answer": "No volumes matched that subject filter. Try switching to 'All' subjects.",
                 "sources": [],
             }
 
-        context_blocks = []
-        for b in retrieved:
-            context_blocks.append(
-                f"[{b['book_id']}] Title: {b['title']} | Author: {b['author']} | "
-                f"Subject: {b['subject']} | Availability: {b.get('availability', 'Unknown')} | "
-                f"Description: {b['description']}"
-            )
+        top_score = retrieved[0].get("similarity_score", 0.0)
+        low_confidence = top_score < 0.25
+
+        context_blocks = [
+            f"[{b['book_id']}] Title: {b['title']} | Author: {b['author']} | "
+            f"Subject: {b['subject']} | Availability: {b.get('availability', 'Unknown')} | "
+            f"Description: {b['description']}"
+            for b in retrieved
+        ]
         context_text = "\n".join(context_blocks)
 
         system_prompt = (
             "You are a helpful academic library assistant. Answer ONLY using the provided "
-            "library catalogue records. Cite every book you mention using its exact ID like [BK-1001]. "
-            "Do not invent books or details not present in the context."
+            "library catalogue records. Cite every book using its exact ID like [BK-1001]. "
+            "If the user's exact requested title is not in the catalogue, politely note that and "
+            "recommend the closest related volumes from the context instead."
         )
         user_prompt = f"Catalogue Context:\n{context_text}\n\nPatron Question: {question}"
 
@@ -63,12 +71,15 @@ class LibraryRAGEngine:
             )
             answer_text = response.text
         except Exception:
-            lines = [f"Here are the top matching volumes from the catalogue for \"{question}\":\n"]
-            for b in retrieved[:5]:
-                lines.append(f"• [{b['book_id']}] {b['title']} by {b['author']} ({b['subject']}) — {b['description']}")
+            prefix = (
+                f"Exact title wasn't found in the archive, so here are the closest related books for \"{question}\":\n\n"
+                if low_confidence
+                else f"Here are the top matching volumes from the catalogue for \"{question}\":\n\n"
+            )
+            lines = [prefix] + [
+                f"• [{b['book_id']}] {b['title']} by {b['author']} ({b['subject']}) — {b['description']}"
+                for b in retrieved[:5]
+            ]
             answer_text = "\n".join(lines)
 
-        return {
-            "answer": answer_text,
-            "sources": retrieved,
-        }
+        return {"answer": answer_text, "sources": retrieved}
