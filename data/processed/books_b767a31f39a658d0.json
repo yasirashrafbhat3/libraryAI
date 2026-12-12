@@ -3593,16 +3593,16 @@
   {
     "chunk_id": "BK-1190_chunk_0",
     "book_id": "BK-1190",
-    "text": "Title: Machine learning | Author: Stephen Marsland | Subject: Machine Learning | Description: Machine learning by Stephen Marsland (2009). Covers Algorithms, Machine learning, Q325.5 .m368 2015, 006.3/1. Part of the Machine Learning collection.",
+    "text": "Title: Machine learning | Author: Stephen Marsland | Subject: Atria AI & ML / Data Science | Description: [Atria Institute of Technology Syllabus] VTU Sem 5/6 Machine Learning: Decision trees, Bayesian learning, neural networks, computational learning theory, and reinforcement learning.",
     "metadata": {
       "book_id": "BK-1190",
       "title": "Machine learning",
       "author": "Stephen Marsland",
-      "subject": "Machine Learning",
+      "subject": "Atria AI & ML / Data Science",
       "year": 2009,
       "publisher": "Open Library Archive",
       "availability": "Available",
-      "description": "Machine learning by Stephen Marsland (2009). Covers Algorithms, Machine learning, Q325.5 .m368 2015, 006.3/1. Part of the Machine Learning collection.",
+      "description": "[Atria Institute of Technology Syllabus] VTU Sem 5/6 Machine Learning: Decision trees, Bayesian learning, neural networks, computational learning theory, and reinforcement learning.",
       "cover_url": "https://covers.openlibrary.org/b/id/10332285-M.jpg",
       "read_url": "https://openlibrary.org/works/OL9767369W",
       "excerpt": "Chapter 1 & Core Highlights: Machine learning examines key foundations in Algorithms, Machine learning, Q325.5 .m368 2015, 006.3/1. Written by Stephen Marsland (2009), this edition presents core theories, historical milestones, and practical takeaways for students and researchers.",
@@ -5892,16 +5892,16 @@
   {
     "chunk_id": "BK-1311_chunk_0",
     "book_id": "BK-1311",
-    "text": "Title: Deep Learning | Author: Ian Goodfellow, Yoshua Bengio | Subject: Machine Learning | Description: Deep Learning by Ian Goodfellow, Yoshua Bengio (2016). Covers Machine learning, Apprentissage automatique, Computers and IT, Maschinelles Lernen. Part of the Machine Learning collection.",
+    "text": "Title: Deep Learning | Author: Ian Goodfellow, Yoshua Bengio | Subject: Atria AI & ML / Data Science | Description: [Atria Institute of Technology Syllabus] VTU Sem 6/7 Deep Learning & Neural Networks: Backpropagation, CNNs, RNNs, LSTMs, autoencoders, and generative models.",
     "metadata": {
       "book_id": "BK-1311",
       "title": "Deep Learning",
       "author": "Ian Goodfellow, Yoshua Bengio",
-      "subject": "Machine Learning",
+      "subject": "Atria AI & ML / Data Science",
       "year": 2016,
       "publisher": "Open Library Archive",
       "availability": "Available",
-      "description": "Deep Learning by Ian Goodfellow, Yoshua Bengio (2016). Covers Machine learning, Apprentissage automatique, Computers and IT, Maschinelles Lernen. Part of the Machine Learning collection.",
+      "description": "[Atria Institute of Technology Syllabus] VTU Sem 6/7 Deep Learning & Neural Networks: Backpropagation, CNNs, RNNs, LSTMs, autoencoders, and generative models.",
       "cover_url": "https://covers.openlibrary.org/b/id/8086288-M.jpg",
       "read_url": "https://openlibrary.org/works/OL17801809W",
       "excerpt": "Chapter 1 & Core Highlights: Deep Learning examines key foundations in Machine learning, Apprentissage automatique, Computers and IT, Maschinelles Lernen. Written by Ian Goodfellow, Yoshua Bengio (2016), this edition presents core theories, historical milestones, and practical takeaways for students and researchers.",
@@ -6443,16 +6443,16 @@
   {
     "chunk_id": "BK-1340_chunk_0",
     "book_id": "BK-1340",
-    "text": "Title: Pattern Recognition and Machine Learning | Author: King-Sun Fu | Subject: Machine Learning | Description: Pattern Recognition and Machine Learning by King-Sun Fu (1971). Covers Self-organizing systems, Congresses, Pattern recognition systems, Machine learning. Part of the Machine Learning collection.",
+    "text": "Title: Pattern Recognition and Machine Learning | Author: King-Sun Fu | Subject: Atria AI & ML / Data Science | Description: [Atria Institute of Technology Syllabus] VTU AI & ML / Data Science Reference: Probability distributions, linear models, kernel methods, graphical models, and EM algorithm.",
     "metadata": {
       "book_id": "BK-1340",
       "title": "Pattern Recognition and Machine Learning",
       "author": "King-Sun Fu",
-      "subject": "Machine Learning",
+      "subject": "Atria AI & ML / Data Science",
       "year": 1971,
       "publisher": "Open Library Archive",
       "availability": "Available",
-      "description": "Pattern Recognition and Machine Learning by King-Sun Fu (1971). Covers Self-organizing systems, Congresses, Pattern recognition systems, Machine learning. Part of the Machine Learning collection.",
+      "description": "[Atria Institute of Technology Syllabus] VTU AI & ML / Data Science Reference: Probability distributions, linear models, kernel methods, graphical models, and EM algorithm.",
       "cover_url": "https://covers.openlibrary.org/b/id/9345721-M.jpg",
       "read_url": "https://openlibrary.org/works/OL9382114W",
       "excerpt": "Chapter 1 & Core Highlights: Pattern Recognition and Machine Learning examines key foundations in Self-organizing systems, Congresses, Pattern recognition systems, Machine learning. Written by King-Sun Fu (1971), this edition presents core theories, historical milestones, and practical takeaways for students and researchers.",
@@ -7564,16 +7564,16 @@
   {
     "chunk_id": "BK-1399_chunk_0",
     "book_id": "BK-1399",
-    "text": "Title: Signals and Systems | Author: Alan V. Oppenheim, Alan S. Willsky | Subject: Computer Science | Description: Signals and Systems by Alan V. Oppenheim, Alan S. Willsky (1983). Covers System analysis, Signal theory (Telecommunication), Sen ales, Teori a de (Telecomunicacio n), Ana lisis de sistemas. Part of the Computer Science collection.",
+    "text": "Title: Signals and Systems | Author: Alan V. Oppenheim, Alan S. Willsky | Subject: Atria ECE | Description: [Atria Institute of Technology Syllabus] VTU ECE Sem 4 Signals & Systems: LTI systems, convolution, Fourier series/transforms, Laplace transforms, and Z-transforms.",
     "metadata": {
       "book_id": "BK-1399",
       "title": "Signals and Systems",
       "author": "Alan V. Oppenheim, Alan S. Willsky",
-      "subject": "Computer Science",
+      "subject": "Atria ECE",
       "year": 1983,
       "publisher": "Open Library Archive",
       "availability": "Available",
-      "description": "Signals and Systems by Alan V. Oppenheim, Alan S. Willsky (1983). Covers System analysis, Signal theory (Telecommunication), Sen ales, Teori a de (Telecomunicacio n), Ana lisis de sistemas. Part of the Computer Science collection.",
+      "description": "[Atria Institute of Technology Syllabus] VTU ECE Sem 4 Signals & Systems: LTI systems, convolution, Fourier series/transforms, Laplace transforms, and Z-transforms.",
       "cover_url": "https://covers.openlibrary.org/b/id/14380640-M.jpg",
       "read_url": "https://openlibrary.org/works/OL3270906W",
       "excerpt": "Chapter 1 & Core Highlights: Signals and Systems examines key foundations in System analysis, Signal theory (Telecommunication), Sen ales, Teori a de (Telecomunicacio n), Ana lisis de sistemas. Written by Alan V. Oppenheim, Alan S. Willsky (1983), this edition presents core theories, historical milestones, and practical takeaways for students and researchers.",
@@ -43715,6 +43715,804 @@
       "cover_url": NaN,
       "read_url": "https://openlibrary.org/works/OL41617705W",
       "excerpt": "Chapter 1 & Core Highlights: Summary of Eric Ries' the Lean Startup examines key foundations in Business & Startups. Written by Sumoreads (2017), this edition presents core frameworks, case studies, and actionable takeaways.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3302_chunk_0",
+    "book_id": "BK-3302",
+    "text": "Title: Higher Engineering Mathematics | Author: B.S. Grewal | Subject: Atria Sem 1-2 (First Year) | Description: [Atria Institute of Technology — VTU Curriculum] VTU 1st Year Mathematics (BMATS101/201): Differential calculus, linear algebra, multivariable calculus, differential equations, and numerical methods.",
+    "metadata": {
+      "book_id": "BK-3302",
+      "title": "Higher Engineering Mathematics",
+      "author": "B.S. Grewal",
+      "subject": "Atria Sem 1-2 (First Year)",
+      "year": 2020,
+      "publisher": "Khanna Publishers",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU 1st Year Mathematics (BMATS101/201): Differential calculus, linear algebra, multivariable calculus, differential equations, and numerical methods.",
+      "cover_url": NaN,
+      "read_url": NaN,
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU 1st Year Mathematics (BMATS101/201): Differential calculus, linear algebra, multivariable calculus, differential equations, and numerical methods. Recommended for Atria Institute of Technology students (Atria Sem 1-2 (First Year)) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3303_chunk_0",
+    "book_id": "BK-3303",
+    "text": "Title: Advanced Engineering Mathematics | Author: Erwin Kreyszig | Subject: Atria Sem 1-2 (First Year) | Description: [Atria Institute of Technology — VTU Curriculum] VTU 1st Year Engineering Mathematics reference covering vector calculus, Fourier analysis, and partial differential equations.",
+    "metadata": {
+      "book_id": "BK-3303",
+      "title": "Advanced Engineering Mathematics",
+      "author": "Erwin Kreyszig",
+      "subject": "Atria Sem 1-2 (First Year)",
+      "year": 2018,
+      "publisher": "Wiley",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU 1st Year Engineering Mathematics reference covering vector calculus, Fourier analysis, and partial differential equations.",
+      "cover_url": "https://covers.openlibrary.org/b/id/8575561-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL1400344W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU 1st Year Engineering Mathematics reference covering vector calculus, Fourier analysis, and partial differential equations. Recommended for Atria Institute of Technology students (Atria Sem 1-2 (First Year)) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3304_chunk_0",
+    "book_id": "BK-3304",
+    "text": "Title: Engineering Physics | Author: M.N. Avadhanulu, P.G. Kshirsagar | Subject: Atria Sem 1-2 (First Year) | Description: [Atria Institute of Technology — VTU Curriculum] VTU 1st Year Physics Cycle (BPHYS102/202): Quantum mechanics, lasers, optical fibers, semiconductors, and shock waves.",
+    "metadata": {
+      "book_id": "BK-3304",
+      "title": "Engineering Physics",
+      "author": "M.N. Avadhanulu, P.G. Kshirsagar",
+      "subject": "Atria Sem 1-2 (First Year)",
+      "year": 2019,
+      "publisher": "S. Chand",
+      "availability": "Checked Out",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU 1st Year Physics Cycle (BPHYS102/202): Quantum mechanics, lasers, optical fibers, semiconductors, and shock waves.",
+      "cover_url": NaN,
+      "read_url": NaN,
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU 1st Year Physics Cycle (BPHYS102/202): Quantum mechanics, lasers, optical fibers, semiconductors, and shock waves. Recommended for Atria Institute of Technology students (Atria Sem 1-2 (First Year)) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3305_chunk_0",
+    "book_id": "BK-3305",
+    "text": "Title: Engineering Chemistry | Author: Shikha Agarwal | Subject: Atria Sem 1-2 (First Year) | Description: [Atria Institute of Technology — VTU Curriculum] VTU 1st Year Chemistry Cycle (BCHES102/202): Electrochemistry, corrosion, energy storage devices, polymers, and nanomaterials.",
+    "metadata": {
+      "book_id": "BK-3305",
+      "title": "Engineering Chemistry",
+      "author": "Shikha Agarwal",
+      "subject": "Atria Sem 1-2 (First Year)",
+      "year": 2019,
+      "publisher": "Cambridge University Press",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU 1st Year Chemistry Cycle (BCHES102/202): Electrochemistry, corrosion, energy storage devices, polymers, and nanomaterials.",
+      "cover_url": "https://covers.openlibrary.org/b/id/14161066-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL21343538W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU 1st Year Chemistry Cycle (BCHES102/202): Electrochemistry, corrosion, energy storage devices, polymers, and nanomaterials. Recommended for Atria Institute of Technology students (Atria Sem 1-2 (First Year)) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3306_chunk_0",
+    "book_id": "BK-3306",
+    "text": "Title: Programming in ANSI C | Author: E. Balagurusamy | Subject: Atria Sem 1-2 (First Year) | Description: [Atria Institute of Technology — VTU Curriculum] VTU 1st Year Principles of Programming Using C (BPOPS103/203): Control structures, arrays, pointers, structures, and file handling.",
+    "metadata": {
+      "book_id": "BK-3306",
+      "title": "Programming in ANSI C",
+      "author": "E. Balagurusamy",
+      "subject": "Atria Sem 1-2 (First Year)",
+      "year": 2019,
+      "publisher": "McGraw Hill",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU 1st Year Principles of Programming Using C (BPOPS103/203): Control structures, arrays, pointers, structures, and file handling.",
+      "cover_url": "https://covers.openlibrary.org/b/id/12597885-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL27275831W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU 1st Year Principles of Programming Using C (BPOPS103/203): Control structures, arrays, pointers, structures, and file handling. Recommended for Atria Institute of Technology students (Atria Sem 1-2 (First Year)) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3307_chunk_0",
+    "book_id": "BK-3307",
+    "text": "Title: Basic Electrical Engineering | Author: D.C. Kulshreshtha | Subject: Atria Sem 1-2 (First Year) | Description: [Atria Institute of Technology — VTU Curriculum] VTU 1st Year Elements of Electrical Engineering (BEEE103/203): DC/AC circuits, transformers, induction motors, and domestic wiring.",
+    "metadata": {
+      "book_id": "BK-3307",
+      "title": "Basic Electrical Engineering",
+      "author": "D.C. Kulshreshtha",
+      "subject": "Atria Sem 1-2 (First Year)",
+      "year": 2019,
+      "publisher": "McGraw Hill",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU 1st Year Elements of Electrical Engineering (BEEE103/203): DC/AC circuits, transformers, induction motors, and domestic wiring.",
+      "cover_url": NaN,
+      "read_url": NaN,
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU 1st Year Elements of Electrical Engineering (BEEE103/203): DC/AC circuits, transformers, induction motors, and domestic wiring. Recommended for Atria Institute of Technology students (Atria Sem 1-2 (First Year)) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3308_chunk_0",
+    "book_id": "BK-3308",
+    "text": "Title: Electronic Devices and Circuit Theory | Author: Robert L. Boylestad, Louis Nashelsky | Subject: Atria Sem 1-2 (First Year) | Description: [Atria Institute of Technology — VTU Curriculum] VTU 1st Year Basic Electronics (BBEE103/203): Diodes, BJT amplifiers, FETs, op-amps, and digital logic fundamentals.",
+    "metadata": {
+      "book_id": "BK-3308",
+      "title": "Electronic Devices and Circuit Theory",
+      "author": "Robert L. Boylestad, Louis Nashelsky",
+      "subject": "Atria Sem 1-2 (First Year)",
+      "year": 2018,
+      "publisher": "Pearson",
+      "availability": "Checked Out",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU 1st Year Basic Electronics (BBEE103/203): Diodes, BJT amplifiers, FETs, op-amps, and digital logic fundamentals.",
+      "cover_url": "https://covers.openlibrary.org/b/id/4383449-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL1904074W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU 1st Year Basic Electronics (BBEE103/203): Diodes, BJT amplifiers, FETs, op-amps, and digital logic fundamentals. Recommended for Atria Institute of Technology students (Atria Sem 1-2 (First Year)) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3309_chunk_0",
+    "book_id": "BK-3309",
+    "text": "Title: Engineering Mechanics: Statics and Dynamics | Author: R.C. Hibbeler | Subject: Atria Sem 1-2 (First Year) | Description: [Atria Institute of Technology — VTU Curriculum] VTU 1st Year Civil & Mechanical Mechanics (BCIV103/203): Force systems, equilibrium, centroids, moment of inertia, and kinematics.",
+    "metadata": {
+      "book_id": "BK-3309",
+      "title": "Engineering Mechanics: Statics and Dynamics",
+      "author": "R.C. Hibbeler",
+      "subject": "Atria Sem 1-2 (First Year)",
+      "year": 2017,
+      "publisher": "Pearson",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU 1st Year Civil & Mechanical Mechanics (BCIV103/203): Force systems, equilibrium, centroids, moment of inertia, and kinematics.",
+      "cover_url": NaN,
+      "read_url": NaN,
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU 1st Year Civil & Mechanical Mechanics (BCIV103/203): Force systems, equilibrium, centroids, moment of inertia, and kinematics. Recommended for Atria Institute of Technology students (Atria Sem 1-2 (First Year)) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3310_chunk_0",
+    "book_id": "BK-3310",
+    "text": "Title: Data Structures and Algorithms in Python | Author: Michael T. Goodrich, Roberto Tamassia | Subject: Atria AI & ML / Data Science | Description: [Atria Institute of Technology — VTU Curriculum] VTU Sem 3 Data Structures & Applications: Arrays, linked lists, stacks, queues, trees, graphs, and sorting algorithms.",
+    "metadata": {
+      "book_id": "BK-3310",
+      "title": "Data Structures and Algorithms in Python",
+      "author": "Michael T. Goodrich, Roberto Tamassia",
+      "subject": "Atria AI & ML / Data Science",
+      "year": 2018,
+      "publisher": "Wiley",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Sem 3 Data Structures & Applications: Arrays, linked lists, stacks, queues, trees, graphs, and sorting algorithms.",
+      "cover_url": "https://covers.openlibrary.org/b/id/8514959-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL19548248W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Sem 3 Data Structures & Applications: Arrays, linked lists, stacks, queues, trees, graphs, and sorting algorithms. Recommended for Atria Institute of Technology students (Atria AI & ML / Data Science) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3311_chunk_0",
+    "book_id": "BK-3311",
+    "text": "Title: Fundamentals of Data Structures in C | Author: Ellis Horowitz, Sartaj Sahni | Subject: Atria AI & ML / Data Science | Description: [Atria Institute of Technology — VTU Curriculum] VTU Sem 3 Core Textbook for Data Structures: Recursion, sparse matrices, binary trees, hashing, and graph traversal.",
+    "metadata": {
+      "book_id": "BK-3311",
+      "title": "Fundamentals of Data Structures in C",
+      "author": "Ellis Horowitz, Sartaj Sahni",
+      "subject": "Atria AI & ML / Data Science",
+      "year": 2018,
+      "publisher": "Universities Press",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Sem 3 Core Textbook for Data Structures: Recursion, sparse matrices, binary trees, hashing, and graph traversal.",
+      "cover_url": "https://covers.openlibrary.org/b/id/456023-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL2676164W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Sem 3 Core Textbook for Data Structures: Recursion, sparse matrices, binary trees, hashing, and graph traversal. Recommended for Atria Institute of Technology students (Atria AI & ML / Data Science) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3312_chunk_0",
+    "book_id": "BK-3312",
+    "text": "Title: Artificial Intelligence: A Modern Approach | Author: Stuart Russell, Peter Norvig | Subject: Atria AI & ML / Data Science | Description: [Atria Institute of Technology — VTU Curriculum] VTU Sem 4/5 Artificial Intelligence: Intelligent agents, heuristic search, adversarial games, first-order logic, and probabilistic reasoning.",
+    "metadata": {
+      "book_id": "BK-3312",
+      "title": "Artificial Intelligence: A Modern Approach",
+      "author": "Stuart Russell, Peter Norvig",
+      "subject": "Atria AI & ML / Data Science",
+      "year": 2021,
+      "publisher": "Pearson",
+      "availability": "Checked Out",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Sem 4/5 Artificial Intelligence: Intelligent agents, heuristic search, adversarial games, first-order logic, and probabilistic reasoning.",
+      "cover_url": "https://covers.openlibrary.org/b/id/92018-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL2896994W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Sem 4/5 Artificial Intelligence: Intelligent agents, heuristic search, adversarial games, first-order logic, and probabilistic reasoning. Recommended for Atria Institute of Technology students (Atria AI & ML / Data Science) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3313_chunk_0",
+    "book_id": "BK-3313",
+    "text": "Title: Speech and Language Processing | Author: Daniel Jurafsky, James H. Martin | Subject: Atria AI & ML / Data Science | Description: [Atria Institute of Technology — VTU Curriculum] VTU Sem 7 Natural Language Processing (NLP): Tokenization, n-grams, word embeddings, sequence-to-sequence models, and transformers.",
+    "metadata": {
+      "book_id": "BK-3313",
+      "title": "Speech and Language Processing",
+      "author": "Daniel Jurafsky, James H. Martin",
+      "subject": "Atria AI & ML / Data Science",
+      "year": 2023,
+      "publisher": "Pearson",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Sem 7 Natural Language Processing (NLP): Tokenization, n-grams, word embeddings, sequence-to-sequence models, and transformers.",
+      "cover_url": "https://covers.openlibrary.org/b/id/85431-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL76830W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Sem 7 Natural Language Processing (NLP): Tokenization, n-grams, word embeddings, sequence-to-sequence models, and transformers. Recommended for Atria Institute of Technology students (Atria AI & ML / Data Science) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3314_chunk_0",
+    "book_id": "BK-3314",
+    "text": "Title: Digital Image Processing | Author: Rafael C. Gonzalez, Richard E. Woods | Subject: Atria AI & ML / Data Science | Description: [Atria Institute of Technology — VTU Curriculum] VTU Sem 6/7 Computer Vision & Image Processing: Spatial filtering, Fourier transforms, morphological processing, and object recognition.",
+    "metadata": {
+      "book_id": "BK-3314",
+      "title": "Digital Image Processing",
+      "author": "Rafael C. Gonzalez, Richard E. Woods",
+      "subject": "Atria AI & ML / Data Science",
+      "year": 2018,
+      "publisher": "Pearson",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Sem 6/7 Computer Vision & Image Processing: Spatial filtering, Fourier transforms, morphological processing, and object recognition.",
+      "cover_url": "https://covers.openlibrary.org/b/id/1109260-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL4106742W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Sem 6/7 Computer Vision & Image Processing: Spatial filtering, Fourier transforms, morphological processing, and object recognition. Recommended for Atria Institute of Technology students (Atria AI & ML / Data Science) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3315_chunk_0",
+    "book_id": "BK-3315",
+    "text": "Title: Mining of Massive Datasets | Author: Jure Leskovec, Anand Rajaraman, Jeffrey Ullman | Subject: Atria AI & ML / Data Science | Description: [Atria Institute of Technology — VTU Curriculum] VTU Data Science Sem 6/7 Big Data Analytics: MapReduce, locality-sensitive hashing, PageRank, clustering, and recommendation systems.",
+    "metadata": {
+      "book_id": "BK-3315",
+      "title": "Mining of Massive Datasets",
+      "author": "Jure Leskovec, Anand Rajaraman, Jeffrey Ullman",
+      "subject": "Atria AI & ML / Data Science",
+      "year": 2020,
+      "publisher": "Cambridge University Press",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Data Science Sem 6/7 Big Data Analytics: MapReduce, locality-sensitive hashing, PageRank, clustering, and recommendation systems.",
+      "cover_url": "https://covers.openlibrary.org/b/id/10039901-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL16970048W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Data Science Sem 6/7 Big Data Analytics: MapReduce, locality-sensitive hashing, PageRank, clustering, and recommendation systems. Recommended for Atria Institute of Technology students (Atria AI & ML / Data Science) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3316_chunk_0",
+    "book_id": "BK-3316",
+    "text": "Title: Operating System Concepts | Author: Abraham Silberschatz, Peter B. Galvin | Subject: Atria CSE & ISE | Description: [Atria Institute of Technology — VTU Curriculum] VTU Sem 4 Operating Systems: Process scheduling, deadlocks, virtual memory management, file systems, and Linux kernel architecture.",
+    "metadata": {
+      "book_id": "BK-3316",
+      "title": "Operating System Concepts",
+      "author": "Abraham Silberschatz, Peter B. Galvin",
+      "subject": "Atria CSE & ISE",
+      "year": 2018,
+      "publisher": "Wiley",
+      "availability": "Checked Out",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Sem 4 Operating Systems: Process scheduling, deadlocks, virtual memory management, file systems, and Linux kernel architecture.",
+      "cover_url": "https://covers.openlibrary.org/b/id/302591-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL1854541W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Sem 4 Operating Systems: Process scheduling, deadlocks, virtual memory management, file systems, and Linux kernel architecture. Recommended for Atria Institute of Technology students (Atria CSE & ISE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3317_chunk_0",
+    "book_id": "BK-3317",
+    "text": "Title: Computer Organization and Embedded Systems | Author: Carl Hamacher, Zvonko Vranesic | Subject: Atria CSE & ISE | Description: [Atria Institute of Technology — VTU Curriculum] VTU Sem 3/4 Computer Organization & Architecture: Instruction sets, pipelining, cache memory, I/O interfacing, and ARM processors.",
+    "metadata": {
+      "book_id": "BK-3317",
+      "title": "Computer Organization and Embedded Systems",
+      "author": "Carl Hamacher, Zvonko Vranesic",
+      "subject": "Atria CSE & ISE",
+      "year": 2017,
+      "publisher": "McGraw Hill",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Sem 3/4 Computer Organization & Architecture: Instruction sets, pipelining, cache memory, I/O interfacing, and ARM processors.",
+      "cover_url": "https://covers.openlibrary.org/b/id/9458087-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL16965398W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Sem 3/4 Computer Organization & Architecture: Instruction sets, pipelining, cache memory, I/O interfacing, and ARM processors. Recommended for Atria Institute of Technology students (Atria CSE & ISE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3318_chunk_0",
+    "book_id": "BK-3318",
+    "text": "Title: Introduction to the Theory of Computation | Author: Michael Sipser | Subject: Atria CSE & ISE | Description: [Atria Institute of Technology — VTU Curriculum] VTU Sem 5 Automata Theory & Compiler Design: Finite automata, regular expressions, context-free grammars, Turing machines, and decidability.",
+    "metadata": {
+      "book_id": "BK-3318",
+      "title": "Introduction to the Theory of Computation",
+      "author": "Michael Sipser",
+      "subject": "Atria CSE & ISE",
+      "year": 2018,
+      "publisher": "Cengage",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Sem 5 Automata Theory & Compiler Design: Finite automata, regular expressions, context-free grammars, Turing machines, and decidability.",
+      "cover_url": "https://covers.openlibrary.org/b/id/10255140-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL20910603W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Sem 5 Automata Theory & Compiler Design: Finite automata, regular expressions, context-free grammars, Turing machines, and decidability. Recommended for Atria Institute of Technology students (Atria CSE & ISE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3319_chunk_0",
+    "book_id": "BK-3319",
+    "text": "Title: Database System Concepts | Author: Abraham Silberschatz, Henry F. Korth | Subject: Atria CSE & ISE | Description: [Atria Institute of Technology — VTU Curriculum] VTU Sem 4/5 Database Management Systems (DBMS): ER modeling, relational algebra, SQL queries, normalization, and ACID transactions.",
+    "metadata": {
+      "book_id": "BK-3319",
+      "title": "Database System Concepts",
+      "author": "Abraham Silberschatz, Henry F. Korth",
+      "subject": "Atria CSE & ISE",
+      "year": 2020,
+      "publisher": "McGraw Hill",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Sem 4/5 Database Management Systems (DBMS): ER modeling, relational algebra, SQL queries, normalization, and ACID transactions.",
+      "cover_url": "https://covers.openlibrary.org/b/id/54871-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL1854539W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Sem 4/5 Database Management Systems (DBMS): ER modeling, relational algebra, SQL queries, normalization, and ACID transactions. Recommended for Atria Institute of Technology students (Atria CSE & ISE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3320_chunk_0",
+    "book_id": "BK-3320",
+    "text": "Title: Fundamentals of Database Systems | Author: Ramez Elmasri, Shamkant B. Navathe | Subject: Atria CSE & ISE | Description: [Atria Institute of Technology — VTU Curriculum] VTU Core DBMS Textbook: Schema refinement, indexing, B+ trees, query optimization, and concurrency control.",
+    "metadata": {
+      "book_id": "BK-3320",
+      "title": "Fundamentals of Database Systems",
+      "author": "Ramez Elmasri, Shamkant B. Navathe",
+      "subject": "Atria CSE & ISE",
+      "year": 2017,
+      "publisher": "Pearson",
+      "availability": "Checked Out",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Core DBMS Textbook: Schema refinement, indexing, B+ trees, query optimization, and concurrency control.",
+      "cover_url": "https://covers.openlibrary.org/b/id/3943051-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL3947220W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Core DBMS Textbook: Schema refinement, indexing, B+ trees, query optimization, and concurrency control. Recommended for Atria Institute of Technology students (Atria CSE & ISE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3321_chunk_0",
+    "book_id": "BK-3321",
+    "text": "Title: Computer Networking: A Top-Down Approach | Author: James F. Kurose, Keith W. Ross | Subject: Atria CSE & ISE | Description: [Atria Institute of Technology — VTU Curriculum] VTU Sem 5 Computer Networks: HTTP, DNS, TCP/UDP congestion control, IP routing, SDN, and wireless security.",
+    "metadata": {
+      "book_id": "BK-3321",
+      "title": "Computer Networking: A Top-Down Approach",
+      "author": "James F. Kurose, Keith W. Ross",
+      "subject": "Atria CSE & ISE",
+      "year": 2021,
+      "publisher": "Pearson",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Sem 5 Computer Networks: HTTP, DNS, TCP/UDP congestion control, IP routing, SDN, and wireless security.",
+      "cover_url": NaN,
+      "read_url": NaN,
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Sem 5 Computer Networks: HTTP, DNS, TCP/UDP congestion control, IP routing, SDN, and wireless security. Recommended for Atria Institute of Technology students (Atria CSE & ISE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3322_chunk_0",
+    "book_id": "BK-3322",
+    "text": "Title: Introduction to Algorithms | Author: Thomas H. Cormen, Charles E. Leiserson | Subject: Atria CSE & ISE | Description: [Atria Institute of Technology — VTU Curriculum] VTU Sem 4 Analysis & Design of Algorithms (ADA): Divide-and-conquer, dynamic programming, greedy algorithms, graph flows, and NP-completeness.",
+    "metadata": {
+      "book_id": "BK-3322",
+      "title": "Introduction to Algorithms",
+      "author": "Thomas H. Cormen, Charles E. Leiserson",
+      "subject": "Atria CSE & ISE",
+      "year": 2022,
+      "publisher": "MIT Press",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Sem 4 Analysis & Design of Algorithms (ADA): Divide-and-conquer, dynamic programming, greedy algorithms, graph flows, and NP-completeness.",
+      "cover_url": "https://covers.openlibrary.org/b/id/2341462-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL4781294W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Sem 4 Analysis & Design of Algorithms (ADA): Divide-and-conquer, dynamic programming, greedy algorithms, graph flows, and NP-completeness. Recommended for Atria Institute of Technology students (Atria CSE & ISE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3323_chunk_0",
+    "book_id": "BK-3323",
+    "text": "Title: Software Engineering | Author: Ian Sommerville | Subject: Atria CSE & ISE | Description: [Atria Institute of Technology — VTU Curriculum] VTU Sem 5/6 Software Engineering & Project Management: Agile Scrum, requirements engineering, UML modeling, testing, and DevOps.",
+    "metadata": {
+      "book_id": "BK-3323",
+      "title": "Software Engineering",
+      "author": "Ian Sommerville",
+      "subject": "Atria CSE & ISE",
+      "year": 2018,
+      "publisher": "Pearson",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Sem 5/6 Software Engineering & Project Management: Agile Scrum, requirements engineering, UML modeling, testing, and DevOps.",
+      "cover_url": "https://covers.openlibrary.org/b/id/3973371-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL2960016W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Sem 5/6 Software Engineering & Project Management: Agile Scrum, requirements engineering, UML modeling, testing, and DevOps. Recommended for Atria Institute of Technology students (Atria CSE & ISE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3324_chunk_0",
+    "book_id": "BK-3324",
+    "text": "Title: Java: The Complete Reference | Author: Herbert Schildt | Subject: Atria CSE & ISE | Description: [Atria Institute of Technology — VTU Curriculum] Atria Sem 3/4 Object-Oriented Programming with Java: Classes, inheritance, interfaces, exception handling, multithreading, and collections.",
+    "metadata": {
+      "book_id": "BK-3324",
+      "title": "Java: The Complete Reference",
+      "author": "Herbert Schildt",
+      "subject": "Atria CSE & ISE",
+      "year": 2021,
+      "publisher": "McGraw Hill",
+      "availability": "Checked Out",
+      "description": "[Atria Institute of Technology — VTU Curriculum] Atria Sem 3/4 Object-Oriented Programming with Java: Classes, inheritance, interfaces, exception handling, multithreading, and collections.",
+      "cover_url": "https://covers.openlibrary.org/b/id/62098-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL720123W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: Atria Sem 3/4 Object-Oriented Programming with Java: Classes, inheritance, interfaces, exception handling, multithreading, and collections. Recommended for Atria Institute of Technology students (Atria CSE & ISE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3325_chunk_0",
+    "book_id": "BK-3325",
+    "text": "Title: Fundamentals of Web Development | Author: Randy Connolly, Ricardo Hoar | Subject: Atria CSE & ISE | Description: [Atria Institute of Technology — VTU Curriculum] Atria ISE/CSE Web Technology Syllabus: HTML5, CSS3, responsive layouts, JavaScript DOM, REST APIs, and full-stack architecture.",
+    "metadata": {
+      "book_id": "BK-3325",
+      "title": "Fundamentals of Web Development",
+      "author": "Randy Connolly, Ricardo Hoar",
+      "subject": "Atria CSE & ISE",
+      "year": 2018,
+      "publisher": "Pearson",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] Atria ISE/CSE Web Technology Syllabus: HTML5, CSS3, responsive layouts, JavaScript DOM, REST APIs, and full-stack architecture.",
+      "cover_url": "https://covers.openlibrary.org/b/id/9423191-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL20732060W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: Atria ISE/CSE Web Technology Syllabus: HTML5, CSS3, responsive layouts, JavaScript DOM, REST APIs, and full-stack architecture. Recommended for Atria Institute of Technology students (Atria CSE & ISE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3326_chunk_0",
+    "book_id": "BK-3326",
+    "text": "Title: Cryptography and Network Security | Author: William Stallings | Subject: Atria CSE & ISE | Description: [Atria Institute of Technology — VTU Curriculum] VTU Sem 7 Cyber Security & Cryptography: AES, RSA, elliptic curve cryptography, digital signatures, TLS, and network defense.",
+    "metadata": {
+      "book_id": "BK-3326",
+      "title": "Cryptography and Network Security",
+      "author": "William Stallings",
+      "subject": "Atria CSE & ISE",
+      "year": 2020,
+      "publisher": "Pearson",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Sem 7 Cyber Security & Cryptography: AES, RSA, elliptic curve cryptography, digital signatures, TLS, and network defense.",
+      "cover_url": "https://covers.openlibrary.org/b/id/8323038-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL18156276W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Sem 7 Cyber Security & Cryptography: AES, RSA, elliptic curve cryptography, digital signatures, TLS, and network defense. Recommended for Atria Institute of Technology students (Atria CSE & ISE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3327_chunk_0",
+    "book_id": "BK-3327",
+    "text": "Title: Digital Design | Author: M. Morris Mano, Michael D. Ciletti | Subject: Atria ECE | Description: [Atria Institute of Technology — VTU Curriculum] VTU ECE Sem 3 Digital System Design & Verilog: Boolean algebra, Karnaugh maps, combinational/sequential circuits, and FSMs.",
+    "metadata": {
+      "book_id": "BK-3327",
+      "title": "Digital Design",
+      "author": "M. Morris Mano, Michael D. Ciletti",
+      "subject": "Atria ECE",
+      "year": 2018,
+      "publisher": "Pearson",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU ECE Sem 3 Digital System Design & Verilog: Boolean algebra, Karnaugh maps, combinational/sequential circuits, and FSMs.",
+      "cover_url": "https://covers.openlibrary.org/b/id/83869-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL3281307W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU ECE Sem 3 Digital System Design & Verilog: Boolean algebra, Karnaugh maps, combinational/sequential circuits, and FSMs. Recommended for Atria Institute of Technology students (Atria ECE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3328_chunk_0",
+    "book_id": "BK-3328",
+    "text": "Title: Microelectronic Circuits | Author: Adel S. Sedra, Kenneth C. Smith | Subject: Atria ECE | Description: [Atria Institute of Technology — VTU Curriculum] VTU ECE Sem 3/4 Analog Electronic Circuits: MOSFET/BJT biasing, frequency response, feedback amplifiers, and oscillators.",
+    "metadata": {
+      "book_id": "BK-3328",
+      "title": "Microelectronic Circuits",
+      "author": "Adel S. Sedra, Kenneth C. Smith",
+      "subject": "Atria ECE",
+      "year": 2020,
+      "publisher": "Oxford University Press",
+      "availability": "Checked Out",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU ECE Sem 3/4 Analog Electronic Circuits: MOSFET/BJT biasing, frequency response, feedback amplifiers, and oscillators.",
+      "cover_url": "https://covers.openlibrary.org/b/id/8053759-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL17770472W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU ECE Sem 3/4 Analog Electronic Circuits: MOSFET/BJT biasing, frequency response, feedback amplifiers, and oscillators. Recommended for Atria Institute of Technology students (Atria ECE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3329_chunk_0",
+    "book_id": "BK-3329",
+    "text": "Title: Communication Systems | Author: Simon Haykin | Subject: Atria ECE | Description: [Atria Institute of Technology — VTU Curriculum] VTU ECE Sem 5 Analog & Digital Communication: AM/FM modulation, PCM, QPSK, matched filters, and information theory.",
+    "metadata": {
+      "book_id": "BK-3329",
+      "title": "Communication Systems",
+      "author": "Simon Haykin",
+      "subject": "Atria ECE",
+      "year": 2017,
+      "publisher": "Wiley",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU ECE Sem 5 Analog & Digital Communication: AM/FM modulation, PCM, QPSK, matched filters, and information theory.",
+      "cover_url": "https://covers.openlibrary.org/b/id/3946759-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL1824449W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU ECE Sem 5 Analog & Digital Communication: AM/FM modulation, PCM, QPSK, matched filters, and information theory. Recommended for Atria Institute of Technology students (Atria ECE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3330_chunk_0",
+    "book_id": "BK-3330",
+    "text": "Title: CMOS VLSI Design: A Circuits and Systems Perspective | Author: Neil H.E. Weste, David Harris | Subject: Atria ECE | Description: [Atria Institute of Technology — VTU Curriculum] VTU ECE Sem 6/7 VLSI Design: CMOS logic gates, layout design rules, timing analysis, low-power design, and FPGA architectures.",
+    "metadata": {
+      "book_id": "BK-3330",
+      "title": "CMOS VLSI Design: A Circuits and Systems Perspective",
+      "author": "Neil H.E. Weste, David Harris",
+      "subject": "Atria ECE",
+      "year": 2016,
+      "publisher": "Pearson",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU ECE Sem 6/7 VLSI Design: CMOS logic gates, layout design rules, timing analysis, low-power design, and FPGA architectures.",
+      "cover_url": NaN,
+      "read_url": NaN,
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU ECE Sem 6/7 VLSI Design: CMOS logic gates, layout design rules, timing analysis, low-power design, and FPGA architectures. Recommended for Atria Institute of Technology students (Atria ECE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3331_chunk_0",
+    "book_id": "BK-3331",
+    "text": "Title: The 8051 Microcontroller and Embedded Systems | Author: Muhammad Ali Mazidi | Subject: Atria ECE | Description: [Atria Institute of Technology — VTU Curriculum] VTU ECE Sem 4/5 Microcontrollers & Embedded Systems: Assembly/C programming, timers, interrupts, UART serial communication, and sensors.",
+    "metadata": {
+      "book_id": "BK-3331",
+      "title": "The 8051 Microcontroller and Embedded Systems",
+      "author": "Muhammad Ali Mazidi",
+      "subject": "Atria ECE",
+      "year": 2017,
+      "publisher": "Pearson",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU ECE Sem 4/5 Microcontrollers & Embedded Systems: Assembly/C programming, timers, interrupts, UART serial communication, and sensors.",
+      "cover_url": "https://covers.openlibrary.org/b/id/1116181-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL2062593W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU ECE Sem 4/5 Microcontrollers & Embedded Systems: Assembly/C programming, timers, interrupts, UART serial communication, and sensors. Recommended for Atria Institute of Technology students (Atria ECE) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3332_chunk_0",
+    "book_id": "BK-3332",
+    "text": "Title: Thermodynamics: An Engineering Approach | Author: Yunus A. Cengel, Michael A. Boles | Subject: Atria Mechanical | Description: [Atria Institute of Technology — VTU Curriculum] VTU Mechanical Sem 3/4 Basic & Applied Thermodynamics: Laws of thermodynamics, entropy, vapor power cycles, and refrigeration.",
+    "metadata": {
+      "book_id": "BK-3332",
+      "title": "Thermodynamics: An Engineering Approach",
+      "author": "Yunus A. Cengel, Michael A. Boles",
+      "subject": "Atria Mechanical",
+      "year": 2019,
+      "publisher": "McGraw Hill",
+      "availability": "Checked Out",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Mechanical Sem 3/4 Basic & Applied Thermodynamics: Laws of thermodynamics, entropy, vapor power cycles, and refrigeration.",
+      "cover_url": "https://covers.openlibrary.org/b/id/62976-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL2637241W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Mechanical Sem 3/4 Basic & Applied Thermodynamics: Laws of thermodynamics, entropy, vapor power cycles, and refrigeration. Recommended for Atria Institute of Technology students (Atria Mechanical) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3333_chunk_0",
+    "book_id": "BK-3333",
+    "text": "Title: Fluid Mechanics | Author: Frank M. White | Subject: Atria Mechanical | Description: [Atria Institute of Technology — VTU Curriculum] VTU Mechanical Sem 4 Fluid Mechanics: Fluid statics, Bernoulli equation, Navier-Stokes equations, boundary layers, and turbomachinery.",
+    "metadata": {
+      "book_id": "BK-3333",
+      "title": "Fluid Mechanics",
+      "author": "Frank M. White",
+      "subject": "Atria Mechanical",
+      "year": 2017,
+      "publisher": "McGraw Hill",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Mechanical Sem 4 Fluid Mechanics: Fluid statics, Bernoulli equation, Navier-Stokes equations, boundary layers, and turbomachinery.",
+      "cover_url": "https://covers.openlibrary.org/b/id/1083324-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL1911850W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Mechanical Sem 4 Fluid Mechanics: Fluid statics, Bernoulli equation, Navier-Stokes equations, boundary layers, and turbomachinery. Recommended for Atria Institute of Technology students (Atria Mechanical) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3334_chunk_0",
+    "book_id": "BK-3334",
+    "text": "Title: Mechanics of Materials | Author: Ferdinand P. Beer, E. Russell Johnston | Subject: Atria Mechanical | Description: [Atria Institute of Technology — VTU Curriculum] VTU Mechanical Sem 3 Strength of Materials: Stress-strain, torsion, bending moment diagrams, beam deflection, and columns.",
+    "metadata": {
+      "book_id": "BK-3334",
+      "title": "Mechanics of Materials",
+      "author": "Ferdinand P. Beer, E. Russell Johnston",
+      "subject": "Atria Mechanical",
+      "year": 2020,
+      "publisher": "McGraw Hill",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Mechanical Sem 3 Strength of Materials: Stress-strain, torsion, bending moment diagrams, beam deflection, and columns.",
+      "cover_url": "https://covers.openlibrary.org/b/id/4947732-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL284163W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Mechanical Sem 3 Strength of Materials: Stress-strain, torsion, bending moment diagrams, beam deflection, and columns. Recommended for Atria Institute of Technology students (Atria Mechanical) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3335_chunk_0",
+    "book_id": "BK-3335",
+    "text": "Title: Design of Machine Elements | Author: V.B. Bhandari | Subject: Atria Mechanical | Description: [Atria Institute of Technology — VTU Curriculum] VTU Mechanical Sem 5/6 Machine Design: Fatigue failure, shafts, keys, couplings, gears, bearings, and springs.",
+    "metadata": {
+      "book_id": "BK-3335",
+      "title": "Design of Machine Elements",
+      "author": "V.B. Bhandari",
+      "subject": "Atria Mechanical",
+      "year": 2017,
+      "publisher": "McGraw Hill",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Mechanical Sem 5/6 Machine Design: Fatigue failure, shafts, keys, couplings, gears, bearings, and springs.",
+      "cover_url": NaN,
+      "read_url": NaN,
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Mechanical Sem 5/6 Machine Design: Fatigue failure, shafts, keys, couplings, gears, bearings, and springs. Recommended for Atria Institute of Technology students (Atria Mechanical) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3336_chunk_0",
+    "book_id": "BK-3336",
+    "text": "Title: Heat and Mass Transfer | Author: J.P. Holman | Subject: Atria Mechanical | Description: [Atria Institute of Technology — VTU Curriculum] VTU Mechanical Sem 6 Heat Transfer: Conduction, convection, radiation heat exchangers, and finite difference methods.",
+    "metadata": {
+      "book_id": "BK-3336",
+      "title": "Heat and Mass Transfer",
+      "author": "J.P. Holman",
+      "subject": "Atria Mechanical",
+      "year": 2018,
+      "publisher": "McGraw Hill",
+      "availability": "Checked Out",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Mechanical Sem 6 Heat Transfer: Conduction, convection, radiation heat exchangers, and finite difference methods.",
+      "cover_url": NaN,
+      "read_url": NaN,
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Mechanical Sem 6 Heat Transfer: Conduction, convection, radiation heat exchangers, and finite difference methods. Recommended for Atria Institute of Technology students (Atria Mechanical) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3337_chunk_0",
+    "book_id": "BK-3337",
+    "text": "Title: Basic Civil Engineering | Author: B.C. Punmia, Ashok K. Jain | Subject: Atria Civil | Description: [Atria Institute of Technology — VTU Curriculum] Atria Civil Sem 1-4 Foundation Textbook: Building materials, masonry, foundations, surveying, and sustainable construction.",
+    "metadata": {
+      "book_id": "BK-3337",
+      "title": "Basic Civil Engineering",
+      "author": "B.C. Punmia, Ashok K. Jain",
+      "subject": "Atria Civil",
+      "year": 2016,
+      "publisher": "Laxmi Publications",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] Atria Civil Sem 1-4 Foundation Textbook: Building materials, masonry, foundations, surveying, and sustainable construction.",
+      "cover_url": NaN,
+      "read_url": NaN,
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: Atria Civil Sem 1-4 Foundation Textbook: Building materials, masonry, foundations, surveying, and sustainable construction. Recommended for Atria Institute of Technology students (Atria Civil) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3338_chunk_0",
+    "book_id": "BK-3338",
+    "text": "Title: Surveying Vol. 1 & 2 | Author: B.C. Punmia | Subject: Atria Civil | Description: [Atria Institute of Technology — VTU Curriculum] VTU Civil Sem 3/4 Surveying & Geomatics: Chain/compass surveying, leveling, theodolite, total station, and GPS mapping.",
+    "metadata": {
+      "book_id": "BK-3338",
+      "title": "Surveying Vol. 1 & 2",
+      "author": "B.C. Punmia",
+      "subject": "Atria Civil",
+      "year": 2017,
+      "publisher": "Laxmi Publications",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Civil Sem 3/4 Surveying & Geomatics: Chain/compass surveying, leveling, theodolite, total station, and GPS mapping.",
+      "cover_url": NaN,
+      "read_url": NaN,
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Civil Sem 3/4 Surveying & Geomatics: Chain/compass surveying, leveling, theodolite, total station, and GPS mapping. Recommended for Atria Institute of Technology students (Atria Civil) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3339_chunk_0",
+    "book_id": "BK-3339",
+    "text": "Title: Design of Reinforced Concrete Structures | Author: N. Krishna Raju | Subject: Atria Civil | Description: [Atria Institute of Technology — VTU Curriculum] VTU Civil Sem 5/6 Design of RCC Elements: Limit state design of beams, slabs, columns, footings, and IS 456 code provisions.",
+    "metadata": {
+      "book_id": "BK-3339",
+      "title": "Design of Reinforced Concrete Structures",
+      "author": "N. Krishna Raju",
+      "subject": "Atria Civil",
+      "year": 2018,
+      "publisher": "CBS Publishers",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Civil Sem 5/6 Design of RCC Elements: Limit state design of beams, slabs, columns, footings, and IS 456 code provisions.",
+      "cover_url": NaN,
+      "read_url": NaN,
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Civil Sem 5/6 Design of RCC Elements: Limit state design of beams, slabs, columns, footings, and IS 456 code provisions. Recommended for Atria Institute of Technology students (Atria Civil) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3340_chunk_0",
+    "book_id": "BK-3340",
+    "text": "Title: Soil Mechanics and Foundations | Author: B.C. Punmia | Subject: Atria Civil | Description: [Atria Institute of Technology — VTU Curriculum] VTU Civil Sem 5/6 Geotechnical Engineering: Soil classification, permeability, shear strength, consolidation, and bearing capacity.",
+    "metadata": {
+      "book_id": "BK-3340",
+      "title": "Soil Mechanics and Foundations",
+      "author": "B.C. Punmia",
+      "subject": "Atria Civil",
+      "year": 2017,
+      "publisher": "Laxmi Publications",
+      "availability": "Checked Out",
+      "description": "[Atria Institute of Technology — VTU Curriculum] VTU Civil Sem 5/6 Geotechnical Engineering: Soil classification, permeability, shear strength, consolidation, and bearing capacity.",
+      "cover_url": NaN,
+      "read_url": NaN,
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: VTU Civil Sem 5/6 Geotechnical Engineering: Soil classification, permeability, shear strength, consolidation, and bearing capacity. Recommended for Atria Institute of Technology students (Atria Civil) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3341_chunk_0",
+    "book_id": "BK-3341",
+    "text": "Title: Marketing Management | Author: Philip Kotler, Kevin Lane Keller | Subject: Atria MBA & MCA | Description: [Atria Institute of Technology — VTU Curriculum] Atria MBA Core Curriculum: Brand equity, consumer behavior, market segmentation, pricing strategy, and digital marketing.",
+    "metadata": {
+      "book_id": "BK-3341",
+      "title": "Marketing Management",
+      "author": "Philip Kotler, Kevin Lane Keller",
+      "subject": "Atria MBA & MCA",
+      "year": 2021,
+      "publisher": "Pearson",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] Atria MBA Core Curriculum: Brand equity, consumer behavior, market segmentation, pricing strategy, and digital marketing.",
+      "cover_url": "https://covers.openlibrary.org/b/id/13673341-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL1807518W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: Atria MBA Core Curriculum: Brand equity, consumer behavior, market segmentation, pricing strategy, and digital marketing. Recommended for Atria Institute of Technology students (Atria MBA & MCA) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3342_chunk_0",
+    "book_id": "BK-3342",
+    "text": "Title: Financial Management | Author: Prasanna Chandra | Subject: Atria MBA & MCA | Description: [Atria Institute of Technology — VTU Curriculum] Atria MBA Finance Core: Capital budgeting, cost of capital, working capital management, valuation, and corporate finance.",
+    "metadata": {
+      "book_id": "BK-3342",
+      "title": "Financial Management",
+      "author": "Prasanna Chandra",
+      "subject": "Atria MBA & MCA",
+      "year": 2019,
+      "publisher": "McGraw Hill",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] Atria MBA Finance Core: Capital budgeting, cost of capital, working capital management, valuation, and corporate finance.",
+      "cover_url": "https://covers.openlibrary.org/b/id/13483917-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL28304881W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: Atria MBA Finance Core: Capital budgeting, cost of capital, working capital management, valuation, and corporate finance. Recommended for Atria Institute of Technology students (Atria MBA & MCA) for semester exam preparation and laboratory work.",
+      "publication_year": null
+    }
+  },
+  {
+    "chunk_id": "BK-3343_chunk_0",
+    "book_id": "BK-3343",
+    "text": "Title: Python Programming: Using Problem Solving Approach | Author: Reema Thareja | Subject: Atria MBA & MCA | Description: [Atria Institute of Technology — VTU Curriculum] Atria MCA & First-Year Python Lab Textbook: Data types, functions, object-oriented Python, NumPy, and file processing.",
+    "metadata": {
+      "book_id": "BK-3343",
+      "title": "Python Programming: Using Problem Solving Approach",
+      "author": "Reema Thareja",
+      "subject": "Atria MBA & MCA",
+      "year": 2019,
+      "publisher": "Oxford University Press",
+      "availability": "Available",
+      "description": "[Atria Institute of Technology — VTU Curriculum] Atria MCA & First-Year Python Lab Textbook: Data types, functions, object-oriented Python, NumPy, and file processing.",
+      "cover_url": "https://covers.openlibrary.org/b/id/15325322-M.jpg",
+      "read_url": "https://openlibrary.org/works/OL26755050W",
+      "excerpt": "VTU / Atria Prescribed Syllabus Module Highlights: Atria MCA & First-Year Python Lab Textbook: Data types, functions, object-oriented Python, NumPy, and file processing. Recommended for Atria Institute of Technology students (Atria MBA & MCA) for semester exam preparation and laboratory work.",
       "publication_year": null
     }
   }
