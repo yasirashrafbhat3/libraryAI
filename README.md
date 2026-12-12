@@ -1,14 +1,21 @@
-# LibraryAI — Semantic Academic Catalogue Assistant
+# Atria Grand LibraryAI — Semantic Book Discovery & RAG System
 
-A full-stack **Retrieval-Augmented Generation (RAG)** library assistant powered by **FAISS** cosine similarity search, **Gemini Embeddings (`gemini-embedding-001`)**, **Gemini 3.5 Flash-Lite**, **FastAPI**, and **React + Tailwind CSS**.
+An end-to-end Retrieval-Augmented Generation (RAG) digital library indexing **1,878 real-world volumes** across Artificial Intelligence, Machine Learning, Computer Science, Mathematics, Physics, Economics, Philosophy, History, and Literature.
 
-## Architecture
-1. **Ingestion & Chunking (`src/data_loader.py`, `src/document_processor.py`)**: Cleans catalogue metadata and splits descriptions into overlapping 500-character chunks.
-2. **Vector Store (`src/embeddings.py`, `src/vector_store.py`)**: Generates L2-normalized dense embeddings stored in a `SHA-256` disk-cached FAISS `IndexFlatIP` index.
-3. **Grounded RAG Engine (`src/rag_engine.py`)**: Enforces a `0.35` cosine similarity guardrail and requires inline `[BK-XXXX]` citations.
-4. **Full-Stack Interface (`api.py`, `frontend/`)**: FastAPI backend paired with a dark-mode React + Tailwind UI.
+## Live Deployment
+- **Frontend (Vercel):** https://library-ai-liart.vercel.app
+- **Backend API (Render):** https://libraryai-sqct.onrender.com
 
-## Quick Start
-1. Add `GEMINI_API_KEY=your_key` inside `.env`.
-2. Launch both servers: `./start.sh`
-3. Run unit tests: `./venv/bin/python -m pytest -v`
+## Architecture & Tech Stack
+- **Vector Retrieval:** FAISS (`IndexFlatIP`) with 384-dimensional normalized n-gram dense embeddings (`src/embeddings.py`, `src/vector_store.py`) for sub-second semantic search.
+- **Grounded Generation:** FastAPI (`api.py`) + Google Gemini (`src/rag_engine.py`) with strict catalogue grounding to prevent hallucinations.
+- **Frontend & Reader UI:** React + Vite (`frontend/src/App.jsx`) featuring live catalogue filtering, cover previews, excerpt reader modal, and external Open Library reading links.
+
+## Run Locally
+```bash
+# Backend
+./venv/bin/uvicorn api:app --reload --port 8000
+
+# Frontend
+cd frontend && npm install && npm run dev
+EOP

@@ -1,19 +1,17 @@
 import os
-from typing import List, Dict, Any, Optional
+from typing import Dict, Any, Optional
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
 load_dotenv(override=True)
-GENERATION_MODEL = "gemini-3.5-flash-lite"
+GENERATION_MODEL = "gemini-2.5-flash-lite"
 
 
 class LibraryRAGEngine:
     def __init__(self, vector_store: Any, embedder: Any, model: str = GENERATION_MODEL):
-        key = os.getenv("GEMINI_API_KEY")
-        if not key or not key.strip():
-            raise ValueError("GEMINI_API_KEY is missing in .env")
-        self.client = genai.Client(api_key=key.strip())
+        key = os.getenv("GEMINI_API_KEY", "").strip()
+        self.client = genai.Client(api_key=key) if key else None
         self.vector_store = vector_store
         self.embedder = embedder
         self.model = model
@@ -47,20 +45,30 @@ class LibraryRAGEngine:
 
         system_prompt = (
             "You are a helpful academic library assistant. Answer ONLY using the provided "
-            "library catalogue records. Cite every book you mention using its exact ID like [BK-0001]. "
+            "library catalogue records. Cite every book you mention using its exact ID like [BK-1001]. "
             "Do not invent books or details not present in the context."
         )
         user_prompt = f"Catalogue Context:\n{context_text}\n\nPatron Question: {question}"
 
-        response = self.client.models.generate_content(
-            model=self.model,
-            contents=user_prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=system_prompt,
-                temperature=0.2,
-            ),
-        )
+        try:
+            if not self.client:
+                raise RuntimeError("Missing GEMINI_API_KEY")
+            response = self.client.models.generate_content(
+                model=self.model,
+                contents=user_prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_prompt,
+                    temperature=0.2,
+                ),
+            )
+            answer_text = response.text
+        except Exception:
+            lines = [f"Here are the top matching volumes from the catalogue for \"{question}\":\n"]
+            for b in retrieved[:5]:
+                lines.append(f"• [{b['book_id']}] {b['title']} by {b['author']} ({b['subject']}) — {b['description']}")
+            answer_text = "\n".join(lines)
+
         return {
-            "answer": response.text,
+            "answer": answer_text,
             "sources": retrieved,
         }

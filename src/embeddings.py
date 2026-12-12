@@ -27,4 +27,4 @@ class GeminiEmbedder:
         return np.vstack([self._encode_one(t) for t in texts]).astype("float32")
 
     def embed_query(self, text: str) -> np.ndarray:
-        return self._encode_one(text)
+        return self._encode_one(text).reshape(1, -1).astype("float32")
